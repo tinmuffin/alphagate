@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AlphaGate" />
+  <meta name="theme-color" content="#F6F7F9" id="theme-meta" />
+  <title>AlphaGate</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F4F8;
+      --border: rgba(15, 23, 42, 0.08);
+      --text: #0F172A;
+      --muted: #64748B;
+      --accent: #0F172A;
+      --accent-fg: #FFFFFF;
+      --green: #059669;
+      --green-bg: #ECFDF5;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --red: #DC2626;
+      --red-bg: #FEF2F2;
+      --blue: #2563EB;
+      --blue-bg: #EFF6FF;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      --nav-bg: rgba(255, 255, 255, 0.86);
+    }
+    [data-theme="dark"] {
+      --bg: #0B0F17;
+      --surface: #131924;
+      --surface-soft: #1B2332;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #F8FAFC;
+      --accent-fg: #0F172A;
+      --green: #34D399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --amber: #FBBF24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #F87171;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --blue: #60A5FA;
+      --blue-bg: rgba(59, 130, 246, 0.14);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(19, 25, 36, 0.88);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -0.02em; }
+    .app-shell { max-width: 520px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 16px 24px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; background: #0F172A;
+      display: grid; place-items: center; color: #34D399; font-weight: 800; font-size: 16px;
+    }
+    .brand-title { font-weight: 800; font-size: 18px; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .top-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); display: grid; place-items: center;
+      cursor: pointer; font-size: 15px; box-shadow: var(--shadow);
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, var(--surface) 0%, var(--surface-soft) 100%);
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 600;
+    }
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-red { background: var(--red-bg); color: var(--red); }
+    .pill-blue { background: var(--blue-bg); color: var(--blue); }
+    .pill-soft { background: var(--surface-soft); color: var(--muted); }
+
+    .score-ring { position: relative; width: 64px; height: 64px; flex-shrink: 0; }
+    .score-ring svg { transform: rotate(-90deg); width: 64px; height: 64px; }
+    .score-ring .val {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px;
+    }
+
+    .chip-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+    .chip-bar::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+    .stock-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; border-radius: 16px; background: var(--surface);
+      border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .stock-item:active { transform: scale(0.985); }
+    .ticker-sym { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; }
+    .ticker-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .price-col { text-align: right; }
+    .price-num { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+    .score-badge {
+      min-width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 14px; flex-shrink: 0;
+    }
+
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
+    .metric-box { background: var(--surface-soft); border-radius: 14px; padding: 12px; }
+    .metric-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .metric-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+    .input-group { margin-bottom: 12px; }
+    .input-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    input, select {
+      width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--text); font-size: 15px; font-weight: 600;
+      font-family: inherit; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--blue); }
+
+    .btn {
+      width: 100%; padding: 13px 16px; border-radius: 14px; border: none;
+      background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 14px;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { width: auto; padding: 8px 12px; font-size: 12px; border-radius: 10px; }
+
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; margin: 10px 0; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    .rule-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 0;
+      border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .rule-row:last-child { border-bottom: none; }
+    .rule-dot { width: 22px; height: 22px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Floating Bottom Nav */
+    .bottom-nav {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: max(14px, env(safe-area-inset-bottom));
+      width: min(480px, calc(100% - 28px));
+      background: var(--nav-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-radius: 22px; padding: 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14); z-index: 40;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--muted); padding: 9px 4px;
+      border-radius: 16px; font-size: 11px; font-weight: 600; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .nav-btn.active { background: var(--surface-soft); color: var(--text); }
+    .nav-icon { font-size: 17px; line-height: 1; }
+
+    /* Bottom Sheet Modal */
+    .sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px); z-index: 60; display: none; align-items: flex-end; justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto;
+      background: var(--surface); border-radius: 26px 26px 0 0;
+      padding: 12px 20px calc(28px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+    }
+    .sheet-handle { width: 42px; height: 4px; border-radius: 999px; background: var(--border); margin: 0 auto 14px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .edit-inline {
+      width: 82px; padding: 5px 8px; border-radius: 8px; font-size: 13px; text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <div class="brand-title">AlphaGate</div>
+          <div class="brand-sub" id="sync-status">Loading live scan...</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="refresh-btn" title="Refresh quotes">↻</button>
+        <button class="icon-btn" id="theme-btn" title="Toggle theme">◐</button>
+        <button class="icon-btn" id="settings-btn" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <!-- RADAR TAB -->
+    <section id="tab-radar" class="tab-pane active">
+      <div id="hero-container"></div>
+
+      <div class="row" style="margin-bottom:10px;">
+        <div class="eyebrow">Market Radar</div>
+        <button class="pill pill-soft" id="regime-toggle" style="border:none; cursor:pointer;"></button>
+      </div>
+
+      <div class="chip-bar" id="radar-filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="clean">Clean Dips</button>
+        <button class="chip" data-filter="zero_overlap">Zero Roth Overlap</button>
+        <button class="chip" data-filter="roth">In Roth</button>
+      </div>
+
+      <div id="radar-list"></div>
+    </section>
+
+    <!-- CHECK TAB -->
+    <section id="tab-check" class="tab-pane">
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:10px;">Trade Rule Gate</div>
+        <div class="input-group">
+          <label class="input-label">Ticker</label>
+          <input id="chk-ticker" value="MSFT" list="ticker-suggestions" placeholder="e.g. MSFT, SGOV, HOOD" />
+          <datalist id="ticker-suggestions"></datalist>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="input-group">
+            <label class="input-label">Account</label>
+            <select id="chk-account">
+              <option value="taxable">Individual (Taxable)</option>
+              <option value="roth">Roth IRA</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Buy Amount ($)</label>
+            <input id="chk-amount" type="number" value="1000" min="0" step="50" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="check-result"></div>
+    </section>
+
+    <!-- PORTFOLIO TAB -->
+    <section id="tab-portfolio" class="tab-pane">
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="eyebrow">2027 Roth Reserve Gate</div>
+            <div class="display" style="font-size:24px; font-weight:800; margin-top:4px;" id="reserve-total">$0</div>
+          </div>
+          <span class="pill" id="reserve-badge">Checking</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="reserve-bar"></div></div>
+        <div class="row small muted" style="margin-bottom:12px;">
+          <span id="reserve-sub"></span>
+          <span id="deployable-sub"></span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+          <div>
+            <label class="input-label">SGOV Balance ($)</label>
+            <input id="inp-sgov" type="number" step="50" />
+          </div>
+          <div>
+            <label class="input-label">Settled Cash ($)</label>
+            <input id="inp-cash" type="number" step="50" />
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn btn-soft btn-sm" id="add-500-sgov">+$500 SGOV</button>
+          <button class="btn btn-soft btn-sm" id="add-1000-sgov">+$1,000 SGOV</button>
+          <button class="btn btn-soft btn-sm" id="fill-reserve">Set $7,500</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="margin-bottom:12px;">
+          <div>
+            <div class="eyebrow">Roth IRA (30 / 30 / 25 / 15)</div>
+            <div class="display" style="font-size:22px; font-weight:800; margin-top:2px;" id="roth-total">$0</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="small muted">Unrealized P&L</div>
+            <div style="font-weight:700;" id="roth-pnl">$0</div>
+          </div>
+        </div>
+        <div id="roth-rows"></div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:8px;">Jan 4, 2027 — $7,500 Auto-Rebalance Split</div>
+        <div class="small muted" style="margin-bottom:10px;">Exact buys to snap back toward 30/30/25/15 without selling shares.</div>
+        <div id="rebalance-rows"></div>
+      </div>
+    </section>
+
+    <!-- TIMERS TAB -->
+    <section id="tab-timers" class="tab-pane">
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:6px;">Wash-Sale & T+1 Guard</div>
+        <div class="small muted">Cross-account IRS Rev. Rul. 2008-5 lockouts block buys in both Taxable and Roth IRA for 30 days after a loss sale.</div>
+      </div>
+
+      <div id="timers-list"></div>
+
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:10px;">Log Taxable Sale</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="input-group">
+            <label class="input-label">Ticker</label>
+            <input id="new-timer-ticker" placeholder="e.g. NVDA" />
+          </div>
+          <div class="input-group">
+            <label class="input-label">Sale Date</label>
+            <input id="new-timer-date" type="date" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Outcome</label>
+          <select id="new-timer-loss">
+            <option value="true">Sold at a loss (30-day Wash-Sale Lock)</option>
+            <option value="false">Sold at a gain (T+1 Settlement only)</option>
+          </select>
+        </div>
+        <button class="btn" id="add-timer-btn">Add Timer</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="radar"><span class="nav-icon">◎</span><span>Radar</span></button>
+    <button class="nav-btn" data-tab="check"><span class="nav-icon">✓</span><span>Check</span></button>
+    <button class="nav-btn" data-tab="portfolio"><span class="nav-icon">◔</span><span>Portfolio</span></button>
+    <button class="nav-btn" data-tab="timers"><span class="nav-icon">◷</span><span>Timers</span></button>
+  </nav>
+
+  <!-- Stock Detail Bottom Sheet -->
+  <div class="sheet-backdrop" id="stock-sheet">
+    <div class="sheet" id="stock-sheet-body"></div>
+  </div>
+
+  <!-- Settings Bottom Sheet -->
+  <div class="sheet-backdrop" id="settings-sheet">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <h3 style="margin:0 0 6px;">Settings & Live Quotes</h3>
+      <p class="small muted" style="margin:0 0 14px;">Daily scores refresh automatically via GitHub Actions. Add a free Finnhub key below if you also want live intraday quotes on tap.</p>
+      <div class="input-group">
+        <label class="input-label">Finnhub API Key (Optional, stored only on this device)</label>
+        <input id="inp-finnhub" placeholder="Paste free key from finnhub.io" />
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn" id="save-settings-btn">Save & Refresh</button>
+        <button class="btn btn-soft" id="close-settings-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_DATA = {"updated_at": "2026-12-04T21:15:00Z", "source": "Initial Snapshot (Run GitHub Action for live market scan)", "macro": {"regime": "pre_fomc", "next_event": "FOMC Rate Decision (Dec 9)", "note": "Scale entries 50/50 ahead of major Fed catalysts."}, "tickers": [{"symbol": "MSFT", "name": "Microsoft", "sector": "Mega-Cap Tech", "price": 448.69, "change_pct": -3.94, "high_52w": 559.15, "drawdown_pct": -19.8, "rsi_14": 27.7, "vs_sma200_pct": -1.8, "pe": 23.5, "score": 89, "risk_status": "clean", "risk_note": "Clean governance. Pullback driven by AI CapEx/FCF sentiment, not legal or accounting risk.", "roth_overlap": false, "category": "Taxable Core", "thesis": "Deeply oversold (~20% off high, RSI 28) near 200-day support with zero Roth overlap and 40%+ net margins.", "earnings_days": 52, "t2_discount_pct": 3.0}, {"symbol": "TSM", "name": "Taiwan Semiconductor", "sector": "Semiconductors", "price": 328.4, "change_pct": -1.85, "high_52w": 487.47, "drawdown_pct": -32.6, "rsi_14": 33.4, "vs_sma200_pct": -4.2, "pe": 22.1, "score": 84, "risk_status": "clean", "risk_note": "Clean accounting and governance; standard Taiwan geopolitical risk applies.", "roth_overlap": false, "category": "High-Beta Swing", "thesis": "Leading-edge foundry for GPUs and custom ASICs alike; discounted on sector-wide contagion.", "earnings_days": 41, "t2_discount_pct": 4.0}, {"symbol": "META", "name": "Meta Platforms", "sector": "Mega-Cap Tech", "price": 574.2, "change_pct": -2.1, "high_52w": 779.6, "drawdown_pct": -26.3, "rsi_14": 34.8, "vs_sma200_pct": -3.5, "pe": 19.6, "score": 81, "risk_status": "caution", "risk_note": "Heavy 2027 AI CapEx borrowing outlook; core ad engine remains strong.", "roth_overlap": false, "category": "Taxable Core", "thesis": "Sub-20x earnings with 26% ad growth; one-time legal charge masked underlying EPS beat.", "earnings_days": 55, "t2_discount_pct": 3.5}, {"symbol": "VOO", "name": "Vanguard S&P 500 ETF", "sector": "Broad Index", "price": 642.15, "change_pct": -0.65, "high_52w": 681.4, "drawdown_pct": -5.8, "rsi_14": 44.2, "vs_sma200_pct": 2.1, "pe": 24.0, "score": 76, "risk_status": "clean", "risk_note": "Diversified 500-company core. Best non-cash stabilizer outside tech.", "roth_overlap": false, "category": "Diversifier", "thesis": "True broad-market ballast to offset an 85% mega-cap AI/tech Roth allocation.", "earnings_days": null, "t2_discount_pct": 2.0}, {"symbol": "GOOGL", "name": "Alphabet", "sector": "Mega-Cap Tech", "price": 292.71, "change_pct": -2.42, "high_52w": 362.0, "drawdown_pct": -19.1, "rsi_14": 37.5, "vs_sma200_pct": -2.4, "pe": 21.8, "score": 74, "risk_status": "clean", "risk_note": "Clean governance; CapEx drag already priced into 30% Roth position.", "roth_overlap": true, "category": "Roth Core", "thesis": "Already maxed at 30% Roth target; add only via Jan 4 Roth rebalance if underweight.", "earnings_days": 60, "t2_discount_pct": 3.0}, {"symbol": "AMZN", "name": "Amazon", "sector": "Mega-Cap Tech", "price": 261.59, "change_pct": -0.34, "high_52w": 292.4, "drawdown_pct": -10.5, "rsi_14": 49.1, "vs_sma200_pct": 4.3, "pe": 31.4, "score": 68, "risk_status": "clean", "risk_note": "Clean governance; tariff and CapEx headlines create short-term chop.", "roth_overlap": true, "category": "Roth Core", "thesis": "Already above cost basis and overweight in Roth; hold without adding in taxable.", "earnings_days": 62, "t2_discount_pct": 3.0}, {"symbol": "AVGO", "name": "Broadcom", "sector": "Semiconductors", "price": 341.96, "change_pct": 0.03, "high_52w": 424.0, "drawdown_pct": -19.3, "rsi_14": 46.8, "vs_sma200_pct": 1.9, "pe": 34.2, "score": 65, "risk_status": "caution", "risk_note": "Recent 2027 TPU order-cut chatter and ~25% Roth concentration.", "roth_overlap": true, "category": "Roth Core", "thesis": "Strong rebound off lows; keep exposure inside Roth rather than doubling up in taxable.", "earnings_days": 8, "t2_discount_pct": 4.0}, {"symbol": "VST", "name": "Vistra Corp", "sector": "AI Power", "price": 168.4, "change_pct": -2.8, "high_52w": 219.8, "drawdown_pct": -23.4, "rsi_14": 36.1, "vs_sma200_pct": -3.1, "pe": 24.5, "score": 63, "risk_status": "clean", "risk_note": "High-beta AI power utility; check wash-sale timer if sold at a loss on Dec 4.", "roth_overlap": false, "category": "High-Beta Swing", "thesis": "Data-center power beneficiary; respect any 30-day wash-sale window before re-entering.", "earnings_days": 84, "t2_discount_pct": 4.5}, {"symbol": "HOOD", "name": "Robinhood Markets", "sector": "Fintech", "price": 75.04, "change_pct": 1.64, "high_52w": 118.5, "drawdown_pct": -36.7, "rsi_14": 41.2, "vs_sma200_pct": -8.4, "pe": 28.9, "score": 52, "risk_status": "caution", "risk_note": "LOCKED until Jan 4, 2027 after Dec 2 taxable loss sale (IRS Rev. Rul. 2008-5).", "roth_overlap": true, "category": "Roth Satellite", "thesis": "Do not buy in either account until Monday, Jan 4, 2027 to preserve 2026 tax-loss harvest.", "earnings_days": 70, "t2_discount_pct": 5.0}, {"symbol": "NVDA", "name": "NVIDIA", "sector": "Semiconductors", "price": 152.32, "change_pct": -2.62, "high_52w": 243.37, "drawdown_pct": -37.4, "rsi_14": 31.0, "vs_sma200_pct": -12.6, "pe": 16.4, "score": 41, "risk_status": "flagged", "risk_note": "FLAGGED: Active SEC accounting inquiry, DOJ/Commerce export probes, Congressional hearings.", "roth_overlap": false, "category": "High-Beta Swing", "thesis": "Cheap on trailing earnings (~16.4x), but unmodelable regulatory/accounting overhang + existing AVGO chip risk.", "earnings_days": 82, "t2_discount_pct": 5.0}, {"symbol": "SGOV", "name": "iShares 0-3M Treasury ETF", "sector": "Cash Reserve", "price": 100.42, "change_pct": 0.02, "high_52w": 100.72, "drawdown_pct": -0.3, "rsi_14": 50.0, "vs_sma200_pct": 0.0, "pe": 0, "score": 95, "risk_status": "clean", "risk_note": "~3.9% SEC yield, NY state & NYC local tax-exempt. Zero equity drawdown risk.", "roth_overlap": false, "category": "Reserve", "thesis": "Default parking spot for the first $7,500 earmarked for your Jan 4, 2027 Roth IRA contribution.", "earnings_days": null, "t2_discount_pct": 0.0}]};
+    const STORAGE_KEY = "alphagate_state_v1";
+    const ROTH_RESERVE_TARGET = 7500;
+
+    const DEFAULT_STATE = {
+      theme: "light",
+      finnhubKey: "",
+      sgov: 0,
+      cash: 1000,
+      fomcMode: "pre_fomc",
+      roth: [
+        { symbol: "AMZN", target: 0.30, shares: 33.77, cost: 8250 },
+        { symbol: "GOOGL", target: 0.30, shares: 25.05, cost: 8250 },
+        { symbol: "AVGO", target: 0.25, shares: 21.70, cost: 6875 },
+        { symbol: "HOOD", target: 0.15, shares: 45.45, cost: 4125 }
+      ],
+      timers: [
+        { id: "hood-1", symbol: "HOOD", saleDate: "2026-12-02", isLoss: true, note: "Tax-loss harvest; safe to buy Mon Jan 4, 2027" },
+        { id: "vst-1", symbol: "VST", saleDate: "2026-12-04", isLoss: false, note: "Sold $1k VST; flip toggle if sold at a loss" }
+      ]
+    };
+
+    let state = loadState();
+    let marketData = structuredClone(FALLBACK_DATA);
+    let currentFilter = "all";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function fmtMoney(n) {
+      return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    }
+
+    function fmtPrice(n) {
+      return "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getTicker(sym) {
+      return marketData.tickers.find(t => t.symbol === sym.toUpperCase());
+    }
+
+    function addDays(isoDate, days) {
+      const d = new Date(isoDate + "T12:00:00");
+      d.setDate(d.getDate() + days);
+      return d;
+    }
+
+    function nextTradingDay(d) {
+      const copy = new Date(d);
+      while (copy.getDay() === 0 || copy.getDay() === 6) copy.setDate(copy.getDate() + 1);
+      return copy;
+    }
+
+    function getActiveWashLock(sym) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      for (const t of state.timers) {
+        if (t.symbol.toUpperCase() === sym.toUpperCase() && t.isLoss) {
+          const unlock = nextTradingDay(addDays(t.saleDate, 31));
+          if (today < unlock) {
+            const daysLeft = Math.ceil((unlock - today) / 86400000);
+            return { ...t, unlock, daysLeft };
+          }
+        }
+      }
+      return null;
+    }
+
+    function getScoreTone(score, risk) {
+      if (risk === "flagged") return { fg: "var(--red)", bg: "var(--red-bg)", label: "Flagged" };
+      if (score >= 80) return { fg: "var(--green)", bg: "var(--green-bg)", label: "Clean Dip" };
+      if (score >= 65) return { fg: "var(--blue)", bg: "var(--blue-bg)", label: "Watch" };
+      return { fg: "var(--amber)", bg: "var(--amber-bg)", label: "Hold Off" };
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("theme-meta").setAttribute("content", state.theme === "dark" ? "#0B0F17" : "#F6F7F9");
+    }
+
+    async function loadLiveRadar() {
+      const statusEl = document.getElementById("sync-status");
+      try {
+        const res = await fetch(`./radar-data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.tickers) && json.tickers.length) {
+            marketData = json;
+            const dt = new Date(json.updated_at);
+            statusEl.textContent = `Auto-scan · ${dt.toLocaleDateString("en-US", { month: "short", day: "numeric" })} ${dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+          }
+        } else {
+          statusEl.textContent = "Offline snapshot";
+        }
+      } catch {
+        statusEl.textContent = "Snapshot · Ready to deploy";
+      }
+
+      if (state.finnhubKey) {
+        await refreshFinnhubQuotes();
+      }
+      renderAll();
+    }
+
+    async function refreshFinnhubQuotes() {
+      const statusEl = document.getElementById("sync-status");
+      statusEl.textContent = "Fetching live quotes...";
+      let updated = 0;
+      for (const tk of marketData.tickers.slice(0, 12)) {
+        try {
+          const r = await fetch(`https://finnhub.io/api/v1/quote?symbol=${tk.symbol}&token=${encodeURIComponent(state.finnhubKey)}`);
+          if (!r.ok) continue;
+          const q = await r.json();
+          if (q && q.c > 0) {
+            tk.price = Number(q.c.toFixed(2));
+            if (typeof q.dp === "number") tk.change_pct = Number(q.dp.toFixed(2));
+            if (tk.high_52w > 0) tk.drawdown_pct = Number((((tk.price - tk.high_52w) / tk.high_52w) * 100).toFixed(1));
+            updated++;
+          }
+        } catch {}
+      }
+      if (updated > 0) {
+        statusEl.textContent = `Live quotes · ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+      }
+    }
+
+    function renderRadar() {
+      const equities = marketData.tickers.filter(t => t.symbol !== "SGOV");
+      const topPick = equities.find(t => t.risk_status === "clean" && !t.roth_overlap) || equities[0];
+      const deployable = Math.max(0, (Number(state.sgov) + Number(state.cash)) - ROTH_RESERVE_TARGET);
+
+      const regimeBtn = document.getElementById("regime-toggle");
+      regimeBtn.textContent = state.fomcMode === "pre_fomc" ? "Pre-FOMC · Scale 50/50" : "Normal · Standard Entry";
+
+      if (topPick) {
+        const tone = getScoreTone(topPick.score, topPick.risk_status);
+        const circ = 2 * Math.PI * 26;
+        const offset = circ * (1 - topPick.score / 100);
+        document.getElementById("hero-container").innerHTML = `
+          <div class="card hero-card" onclick="openStockSheet('${topPick.symbol}')">
+            <div class="row" style="align-items:flex-start;">
+              <div>
+                <div class="eyebrow">Top Setup Today</div>
+                <div class="display" style="font-size:24px; font-weight:800; margin-top:4px;">${topPick.symbol} <span style="font-size:15px; font-weight:600;" class="muted">${topPick.name}</span></div>
+                <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
+                  <span class="pill pill-green">${tone.label}</span>
+                  <span class="pill pill-soft">${topPick.drawdown_pct}% off high</span>
+                  <span class="pill pill-soft">RSI ${topPick.rsi_14}</span>
+                </div>
+              </div>
+              <div class="score-ring">
+                <svg viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="var(--border)" stroke-width="6"></circle>
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="${tone.fg}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"></circle>
+                </svg>
+                <div class="val">${topPick.score}</div>
+              </div>
+            </div>
+            <p class="small muted" style="margin:12px 0 10px; line-height:1.45;">${topPick.thesis}</p>
+            <div class="row small" style="padding-top:10px; border-top:1px solid var(--border);">
+              <span style="font-weight:700;">${fmtPrice(topPick.price)} <span class="${topPick.change_pct >= 0 ? 'pos' : 'neg'}">${topPick.change_pct >= 0 ? '+' : ''}${topPick.change_pct}%</span></span>
+              <span class="muted">${deployable > 0 ? `Deployable: ${fmtMoney(deployable)} → Tap plan` : "Reserve < $7.5k → Park in SGOV"}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const filtered = marketData.tickers.filter(t => {
+        if (currentFilter === "clean") return t.risk_status === "clean" && t.symbol !== "SGOV";
+        if (currentFilter === "zero_overlap") return !t.roth_overlap && t.symbol !== "SGOV";
+        if (currentFilter === "roth") return t.roth_overlap;
+        return true;
+      });
+
+      document.getElementById("radar-list").innerHTML = filtered.map(t => {
+        const tone = getScoreTone(t.score, t.risk_status);
+        const lock = getActiveWashLock(t.symbol);
+        return `
+          <div class="stock-item" onclick="openStockSheet('${t.symbol}')">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="score-badge" style="background:${tone.bg}; color:${tone.fg};">${t.score}</div>
+              <div>
+                <div class="ticker-sym">${t.symbol} ${lock ? '<span class="pill pill-red" style="font-size:10px; padding:2px 7px;">LOCKED</span>' : ''}</div>
+                <div class="ticker-meta">${t.category} · ${t.drawdown_pct}% · RSI ${t.rsi_14}</div>
+              </div>
+            </div>
+            <div class="price-col">
+              <div class="price-num">${fmtPrice(t.price)}</div>
+              <div class="small ${t.change_pct >= 0 ? 'pos' : 'neg'}" style="font-weight:600;">${t.change_pct >= 0 ? '+' : ''}${t.change_pct}%</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const dl = document.getElementById("ticker-suggestions");
+      dl.innerHTML = marketData.tickers.map(t => `<option value="${t.symbol}">${t.name}</option>`).join("");
+    }
+
+    function openStockSheet(symbol) {
+      const t = getTicker(symbol);
+      if (!t) return;
+      const tone = getScoreTone(t.score, t.risk_status);
+      const lock = getActiveWashLock(t.symbol);
+      const reserve = Number(state.sgov) + Number(state.cash);
+      const deployable = Math.max(0, reserve - ROTH_RESERVE_TARGET);
+      const t1Amt = state.fomcMode === "pre_fomc" ? deployable * 0.5 : deployable;
+      const t2Amt = deployable - t1Amt;
+      const t2Price = t.price * (1 - (t.t2_discount_pct || 3) / 100);
+
+      document.getElementById("stock-sheet-body").innerHTML = `
+        <div class="sheet-handle"></div>
+        <div class="row" style="align-items:flex-start;">
+          <div>
+            <div class="display" style="font-size:24px; font-weight:800;">${t.symbol}</div>
+            <div class="small muted">${t.name} · ${t.sector}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="display" style="font-size:22px; font-weight:800;">${fmtPrice(t.price)}</div>
+            <div class="small ${t.change_pct >= 0 ? 'pos' : 'neg'}" style="font-weight:700;">${t.change_pct >= 0 ? '+' : ''}${t.change_pct}%</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="pill" style="background:${tone.bg}; color:${tone.fg};">Score ${t.score}/100 · ${tone.label}</span>
+          <span class="pill pill-soft">${t.roth_overlap ? "Held in Roth IRA" : "Zero Roth Overlap"}</span>
+          ${lock ? `<span class="pill pill-red">Wash-Sale Lock (${lock.daysLeft}d left)</span>` : ""}
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric-box"><div class="metric-label">Off 52W High</div><div class="metric-val">${t.drawdown_pct}%</div></div>
+          <div class="metric-box"><div class="metric-label">14-Day RSI</div><div class="metric-val">${t.rsi_14}</div></div>
+          <div class="metric-box"><div class="metric-label">vs 200D SMA</div><div class="metric-val">${t.vs_sma200_pct > 0 ? '+' : ''}${t.vs_sma200_pct}%</div></div>
+          <div class="metric-box"><div class="metric-label">Trailing P/E</div><div class="metric-val">${t.pe > 0 ? t.pe + 'x' : 'N/A'}</div></div>
+        </div>
+
+        <div class="card" style="background:var(--surface-soft); box-shadow:none; padding:14px;">
+          <div class="eyebrow" style="margin-bottom:4px;">Setup & Risk Check</div>
+          <div style="font-size:13px; line-height:1.45; margin-bottom:6px;">${t.thesis}</div>
+          <div class="small muted">${t.risk_note}</div>
+        </div>
+
+        ${t.symbol !== "SGOV" ? `
+        <div class="card" style="box-shadow:none; padding:14px;">
+          <div class="eyebrow" style="margin-bottom:6px;">2-Tranche Plan (${state.fomcMode === 'pre_fomc' ? '50/50 Pre-FOMC' : 'Standard'})</div>
+          ${lock ? `<div class="small neg" style="font-weight:600;">Blocked until ${lock.unlock.toLocaleDateString()} due to active wash-sale timer.</div>` :
+            deployable <= 0 ? `<div class="small muted">Your $7,500 Roth reserve is still short by <strong>${fmtMoney(ROTH_RESERVE_TARGET - reserve)}</strong>. Park cash in <strong>SGOV</strong> first.</div>` :
+            `<div class="small" style="line-height:1.6;">
+              <div><strong>Tranche 1 Now:</strong> ${fmtMoney(t1Amt)} (~${(t1Amt / t.price).toFixed(2)} sh near ${fmtPrice(t.price)})</div>
+              ${t2Amt > 0 ? `<div><strong>Tranche 2 Limit:</strong> ${fmtMoney(t2Amt)} (~${(t2Amt / t2Price).toFixed(2)} sh at ${fmtPrice(t2Price)})</div>` : ""}
+            </div>`}
+        </div>` : ""}
+
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <button class="btn" onclick="jumpToCheck('${t.symbol}')">Run Rule Gate</button>
+          <button class="btn btn-soft" onclick="closeSheets()">Close</button>
+        </div>
+      `;
+      document.getElementById("stock-sheet").classList.add("open");
+    }
+
+    function jumpToCheck(sym) {
+      closeSheets();
+      document.getElementById("chk-ticker").value = sym;
+      switchTab("check");
+      renderCheck();
+    }
+
+    function closeSheets() {
+      document.getElementById("stock-sheet").classList.remove("open");
+      document.getElementById("settings-sheet").classList.remove("open");
+    }
+
+    function renderCheck() {
+      const sym = (document.getElementById("chk-ticker").value || "").trim().toUpperCase();
+      const acct = document.getElementById("chk-account").value;
+      const amt = Math.max(0, Number(document.getElementById("chk-amount").value) || 0);
+      const tk = getTicker(sym);
+      const lock = getActiveWashLock(sym);
+      const reserve = Number(state.sgov) + Number(state.cash);
+      const deployable = Math.max(0, reserve - ROTH_RESERVE_TARGET);
+
+      const rules = [];
+      let status = "GO";
+
+      // Rule 1: Wash-sale
+      if (lock) {
+        status = "BLOCKED";
+        rules.push({ ok: "fail", title: "Cross-Account Wash-Sale Lock", detail: `${sym} was sold at a loss on ${lock.saleDate}. Buying in ${acct === 'roth' ? 'Roth IRA permanently destroys' : 'Taxable defers'} the loss. Wait until ${lock.unlock.toLocaleDateString()}.` });
+      } else {
+        rules.push({ ok: "pass", title: "Wash-Sale Check", detail: `No active 30-day loss-sale lockout on ${sym || 'ticker'}.` });
+      }
+
+      // Rule 2: $7,500 Reserve
+      if (acct === "taxable" && sym !== "SGOV") {
+        if (reserve < ROTH_RESERVE_TARGET) {
+          if (status !== "BLOCKED") status = "BLOCKED";
+          rules.push({ ok: "fail", title: "$7,500 Roth Reserve Short", detail: `Taxable SGOV + cash is ${fmtMoney(reserve)} (short ${fmtMoney(ROTH_RESERVE_TARGET - reserve)}). Park this ${fmtMoney(amt)} in SGOV first.` });
+        } else if (amt > deployable) {
+          if (status === "GO") status = "WAIT";
+          rules.push({ ok: "warn", title: "Exceeds Deployable Excess", detail: `Only ${fmtMoney(deployable)} is above your $7,500 reserve. Cap this buy at ${fmtMoney(deployable)}.` });
+        } else {
+          rules.push({ ok: "pass", title: "$7,500 Roth Reserve Covered", detail: `Reserve covered (${fmtMoney(reserve)}). ${fmtMoney(deployable)} available to deploy.` });
+        }
+      } else {
+        rules.push({ ok: "pass", title: "Reserve Protection", detail: sym === "SGOV" ? "SGOV builds your $7,500 Roth reserve." : "Inside Roth IRA—does not touch taxable reserve." });
+      }
+
+      // Rule 3: Governance / Risk
+      if (tk && tk.risk_status === "flagged") {
+        if (status !== "BLOCKED") status = "WAIT";
+        rules.push({ ok: "fail", title: "Governance / Regulatory Flag", detail: tk.risk_note });
+      } else if (tk && tk.risk_status === "caution") {
+        if (status === "GO") status = "WAIT";
+        rules.push({ ok: "warn", title: "Headline Caution", detail: tk.risk_note });
+      } else {
+        rules.push({ ok: "pass", title: "Risk Profile Clean", detail: tk ? tk.risk_note : "Custom ticker—verify no SEC/earnings surprises." });
+      }
+
+      // Rule 4: Macro / Earnings scaling
+      if (sym !== "SGOV" && (state.fomcMode === "pre_fomc" || (tk && tk.earnings_days !== null && tk.earnings_days <= 10))) {
+        if (status === "GO") status = "SCALE";
+        rules.push({ ok: "warn", title: "Event Scaling Active", detail: `Major catalyst ahead (${tk && tk.earnings_days <= 10 ? `earnings in ${tk.earnings_days}d` : "FOMC"}). Split into 50/50 tranches (${fmtMoney(amt * 0.5)} now, ${fmtMoney(amt * 0.5)} after).` });
+      } else {
+        rules.push({ ok: "pass", title: "Catalyst Calendar Clear", detail: "No immediate FOMC or earnings trap." });
+      }
+
+      // Rule 5: Overlap
+      if (acct === "taxable" && tk && tk.roth_overlap) {
+        if (status === "GO") status = "WAIT";
+        rules.push({ ok: "warn", title: "Roth IRA Overlap", detail: `${sym} is already in your Roth IRA. Prefer zero-overlap names like MSFT or VOO in taxable.` });
+      } else {
+        rules.push({ ok: "pass", title: "Portfolio Fit", detail: acct === "taxable" ? "Zero overlap with your 4 Roth holdings." : "Fits inside your tax-free Roth allocation." });
+      }
+
+      const badgeMap = {
+        GO: ["pill-green", "GO — Clean Entry"],
+        SCALE: ["pill-blue", "SCALE 50/50"],
+        WAIT: ["pill-amber", "WAIT / CAUTION"],
+        BLOCKED: ["pill-red", "BLOCKED"]
+      };
+      const [cls, label] = badgeMap[status];
+
+      document.getElementById("check-result").innerHTML = `
+        <div class="row" style="margin-bottom:12px;">
+          <div>
+            <div class="eyebrow">Verdict for ${sym || "—"}</div>
+            <div class="display" style="font-size:20px; font-weight:800; margin-top:4px;">${label}</div>
+          </div>
+          <span class="pill ${cls}">${status}</span>
+        </div>
+        ${rules.map(r => `
+          <div class="rule-row">
+            <div class="rule-dot" style="background:${r.ok === 'pass' ? 'var(--green-bg)' : r.ok === 'warn' ? 'var(--amber-bg)' : 'var(--red-bg)'}; color:${r.ok === 'pass' ? 'var(--green)' : r.ok === 'warn' ? 'var(--amber)' : 'var(--red)'};">
+              ${r.ok === 'pass' ? '✓' : r.ok === 'warn' ? '!' : '✕'}
+            </div>
+            <div>
+              <div style="font-weight:700;">${r.title}</div>
+              <div class="small muted" style="margin-top:2px; line-height:1.4;">${r.detail}</div>
+            </div>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function renderPortfolio() {
+      const sgov = Number(state.sgov) || 0;
+      const cash = Number(state.cash) || 0;
+      const reserve = sgov + cash;
+      const pct = Math.min(100, (reserve / ROTH_RESERVE_TARGET) * 100);
+      const covered = reserve >= ROTH_RESERVE_TARGET;
+      const deployable = Math.max(0, reserve - ROTH_RESERVE_TARGET);
+
+      document.getElementById("inp-sgov").value = sgov;
+      document.getElementById("inp-cash").value = cash;
+      document.getElementById("reserve-total").textContent = fmtMoney(reserve);
+      const badge = document.getElementById("reserve-badge");
+      badge.className = "pill " + (covered ? "pill-green" : "pill-amber");
+      badge.textContent = covered ? "Covered ✓" : `Short ${fmtMoney(ROTH_RESERVE_TARGET - reserve)}`;
+
+      const bar = document.getElementById("reserve-bar");
+      bar.style.width = pct + "%";
+      bar.style.background = covered ? "var(--green)" : "var(--amber)";
+      document.getElementById("reserve-sub").textContent = `${pct.toFixed(0)}% of $7,500 target`;
+      document.getElementById("deployable-sub").textContent = `Deployable: ${fmtMoney(deployable)}`;
+
+      let totalVal = 0, totalCost = 0;
+      const enriched = state.roth.map((h, idx) => {
+        const tk = getTicker(h.symbol);
+        const price = tk ? tk.price : 0;
+        const val = h.shares * price;
+        totalVal += val;
+        totalCost += h.cost;
+        return { ...h, idx, price, val, pnl: val - h.cost };
+      });
+
+      document.getElementById("roth-total").textContent = fmtMoney(totalVal);
+      const totPnl = totalVal - totalCost;
+      const pnlEl = document.getElementById("roth-pnl");
+      pnlEl.className = totPnl >= 0 ? "pos" : "neg";
+      pnlEl.textContent = `${totPnl >= 0 ? '+' : ''}${fmtMoney(totPnl)} (${((totPnl / totalCost) * 100).toFixed(1)}%)`;
+
+      document.getElementById("roth-rows").innerHTML = enriched.map(h => {
+        const wt = totalVal > 0 ? (h.val / totalVal) * 100 : 0;
+        const drift = wt - h.target * 100;
+        return `
+          <div class="row" style="padding:10px 0; border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-weight:700;">${h.symbol} <span class="small muted">${wt.toFixed(1)}% / ${(h.target * 100).toFixed(0)}%</span></div>
+              <div class="small ${h.pnl >= 0 ? 'pos' : 'neg'}">${fmtMoney(h.val)} (${h.pnl >= 0 ? '+' : ''}${fmtMoney(h.pnl)}) · Drift ${drift >= 0 ? '+' : ''}${drift.toFixed(1)}%</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="small muted" style="margin-bottom:3px;">Shares</div>
+              <input class="edit-inline" type="number" step="0.01" value="${h.shares}" onchange="updateRothShares(${h.idx}, this.value)" />
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Jan 4 $7,500 Rebalance Math (buy-only, proportional to shortfall)
+      const postTotal = totalVal + ROTH_RESERVE_TARGET;
+      const needs = enriched.map(h => ({ symbol: h.symbol, need: Math.max(0, postTotal * h.target - h.val) }));
+      const sumNeeds = needs.reduce((a, b) => a + b.need, 0) || 1;
+      document.getElementById("rebalance-rows").innerHTML = needs.map(n => {
+        const alloc = (n.need / sumNeeds) * ROTH_RESERVE_TARGET;
+        return `
+          <div class="row" style="padding:7px 0; border-bottom:1px solid var(--border); font-size:13px;">
+            <span style="font-weight:700;">${n.symbol}</span>
+            <span style="font-weight:700; color:var(--green);">Buy ${fmtMoney(alloc)}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateRothShares(idx, val) {
+      state.roth[idx].shares = Math.max(0, Number(val) || 0);
+      saveState();
+      renderPortfolio();
+    }
+
+    function renderTimers() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      document.getElementById("timers-list").innerHTML = state.timers.map((t, idx) => {
+        const unlock = nextTradingDay(addDays(t.saleDate, 31));
+        const settle = nextTradingDay(addDays(t.saleDate, 1));
+        const locked = t.isLoss && today < unlock;
+        const daysLeft = Math.max(0, Math.ceil((unlock - today) / 86400000));
+        return `
+          <div class="card">
+            <div class="row">
+              <div>
+                <div class="ticker-sym">${t.symbol} <span class="small muted">Sold ${t.saleDate}</span></div>
+                <div class="small muted" style="margin-top:3px;">${t.isLoss ? `Safe to buy: ${unlock.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" })}` : `T+1 Settlement: ${settle.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}`}</div>
+              </div>
+              <span class="pill ${locked ? 'pill-red' : 'pill-green'}">${locked ? `${daysLeft}d Lock` : 'Clear'}</span>
+            </div>
+            <div class="row" style="margin-top:12px;">
+              <button class="btn btn-soft btn-sm" onclick="toggleTimerLoss(${idx})">${t.isLoss ? "Switch to Gain" : "Mark as Loss"}</button>
+              <button class="btn btn-soft btn-sm" onclick="deleteTimer(${idx})">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleTimerLoss(idx) {
+      state.timers[idx].isLoss = !state.timers[idx].isLoss;
+      saveState();
+      renderAll();
+    }
+
+    function deleteTimer(idx) {
+      state.timers.splice(idx, 1);
+      saveState();
+      renderAll();
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    }
+
+    function renderAll() {
+      renderRadar();
+      renderCheck();
+      renderPortfolio();
+      renderTimers();
+    }
+
+    // Event bindings
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll("#radar-filters .chip").forEach(c => c.addEventListener("click", () => {
+      currentFilter = c.dataset.filter;
+      document.querySelectorAll("#radar-filters .chip").forEach(x => x.classList.toggle("active", x === c));
+      renderRadar();
+    }));
+    document.getElementById("regime-toggle").addEventListener("click", () => {
+      state.fomcMode = state.fomcMode === "pre_fomc" ? "standard" : "pre_fomc";
+      saveState();
+      renderAll();
+    });
+    document.getElementById("theme-btn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+    document.getElementById("refresh-btn").addEventListener("click", loadLiveRadar);
+    document.getElementById("settings-btn").addEventListener("click", () => {
+      document.getElementById("inp-finnhub").value = state.finnhubKey || "";
+      document.getElementById("settings-sheet").classList.add("open");
+    });
+    document.getElementById("save-settings-btn").addEventListener("click", () => {
+      state.finnhubKey = document.getElementById("inp-finnhub").value.trim();
+      saveState();
+      closeSheets();
+      loadLiveRadar();
+    });
+    document.getElementById("close-settings-btn").addEventListener("click", closeSheets);
+    document.getElementById("stock-sheet").addEventListener("click", e => { if (e.target.id === "stock-sheet") closeSheets(); });
+    document.getElementById("settings-sheet").addEventListener("click", e => { if (e.target.id === "settings-sheet") closeSheets(); });
+
+    ["chk-ticker", "chk-account", "chk-amount"].forEach(id => document.getElementById(id).addEventListener("input", renderCheck));
+    document.getElementById("inp-sgov").addEventListener("input", e => { state.sgov = Number(e.target.value) || 0; saveState(); renderAll(); });
+    document.getElementById("inp-cash").addEventListener("input", e => { state.cash = Number(e.target.value) || 0; saveState(); renderAll(); });
+    document.getElementById("add-500-sgov").addEventListener("click", () => { state.sgov += 500; saveState(); renderAll(); });
+    document.getElementById("add-1000-sgov").addEventListener("click", () => { state.sgov += 1000; saveState(); renderAll(); });
+    document.getElementById("fill-reserve").addEventListener("click", () => { state.sgov = 7500; saveState(); renderAll(); });
+
+    document.getElementById("new-timer-date").value = new Date().toISOString().slice(0, 10);
+    document.getElementById("add-timer-btn").addEventListener("click", () => {
+      const sym = document.getElementById("new-timer-ticker").value.trim().toUpperCase();
+      const saleDate = document.getElementById("new-timer-date").value;
+      const isLoss = document.getElementById("new-timer-loss").value === "true";
+      if (!sym || !saleDate) return;
+      state.timers.unshift({ id: Date.now().toString(), symbol: sym, saleDate, isLoss, note: "" });
+      document.getElementById("new-timer-ticker").value = "";
+      saveState();
+      renderAll();
+    });
+
+    applyTheme();
+    renderAll();
+    loadLiveRadar();
+  </script>
+</body>
+</html>
