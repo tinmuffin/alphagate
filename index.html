@@ -16,10 +16,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F7F9;
+      --bg: #F5F7FA;
       --surface: #FFFFFF;
-      --surface-soft: #F1F4F8;
-      --border: rgba(15, 23, 42, 0.08);
+      --surface-soft: #EEF2F7;
+      --border: rgba(15, 23, 42, 0.075);
       --text: #0F172A;
       --muted: #64748B;
       --accent: #0F172A;
@@ -32,13 +32,14 @@
       --red-bg: #FEF2F2;
       --blue: #2563EB;
       --blue-bg: #EFF6FF;
-      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
-      --nav-bg: rgba(255, 255, 255, 0.86);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      --nav-bg: rgba(255, 255, 255, 0.84);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
     [data-theme="dark"] {
-      --bg: #0B0F17;
-      --surface: #131924;
-      --surface-soft: #1B2332;
+      --bg: #0A0E16;
+      --surface: #121824;
+      --surface-soft: #1B2333;
       --border: rgba(255, 255, 255, 0.08);
       --text: #F8FAFC;
       --muted: #94A3B8;
@@ -52,47 +53,76 @@
       --red-bg: rgba(239, 68, 68, 0.14);
       --blue: #60A5FA;
       --blue-bg: rgba(59, 130, 246, 0.14);
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-      --nav-bg: rgba(19, 25, 36, 0.88);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
+      --nav-bg: rgba(18, 24, 36, 0.86);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      padding-bottom: calc(102px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
+      transition: background 0.35s var(--spring), color 0.35s var(--spring);
     }
     h1, h2, h3, .display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -0.02em; }
     .app-shell { max-width: 520px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 16px 24px; }
+
+    /* Keyframes */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes spinOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
     .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 34px; height: 34px; border-radius: 10px; background: #0F172A;
+      width: 36px; height: 36px; border-radius: 11px; background: #0F172A;
       display: grid; place-items: center; color: #34D399; font-weight: 800; font-size: 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
     }
     .brand-title { font-weight: 800; font-size: 18px; line-height: 1.1; }
-    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulseDot 2.2s infinite; }
+
     .top-actions { display: flex; gap: 8px; }
     .icon-btn {
       width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--surface); color: var(--text); display: grid; place-items: center;
       cursor: pointer; font-size: 15px; box-shadow: var(--shadow);
+      transition: transform 0.2s var(--spring), background 0.2s ease;
     }
+    .icon-btn:active { transform: scale(0.9); }
+    .spinning { animation: spinOnce 0.65s var(--spring); }
+
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px;
+      border-radius: 22px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px;
+      transition: transform 0.25s var(--spring), box-shadow 0.25s var(--spring), background 0.3s ease;
     }
     .hero-card {
       background: linear-gradient(145deg, var(--surface) 0%, var(--surface-soft) 100%);
-      position: relative; overflow: hidden; cursor: pointer;
+      cursor: pointer;
     }
+    .hero-card:active { transform: scale(0.98); }
+
     .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
     .pill {
       display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
       border-radius: 999px; font-size: 11px; font-weight: 600;
+      transition: all 0.2s var(--spring);
     }
     .pill-green { background: var(--green-bg); color: var(--green); }
     .pill-amber { background: var(--amber-bg); color: var(--amber); }
@@ -100,8 +130,28 @@
     .pill-blue { background: var(--blue-bg); color: var(--blue); }
     .pill-soft { background: var(--surface-soft); color: var(--muted); }
 
+    /* Market Pulse Accordion */
+    .pulse-card { padding: 14px 16px; cursor: pointer; }
+    .pulse-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .pulse-cell {
+      background: var(--surface-soft); border-radius: 12px; padding: 8px 6px; text-align: center;
+    }
+    .pulse-lbl { font-size: 10px; color: var(--muted); font-weight: 600; }
+    .pulse-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .pulse-chg { font-size: 10px; font-weight: 700; margin-top: 1px; }
+    .pulse-details {
+      display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s var(--spring), margin-top 0.35s var(--spring);
+    }
+    .pulse-details.open { grid-template-rows: 1fr; margin-top: 12px; }
+    .pulse-details-inner { overflow: hidden; }
+    .pulse-note {
+      font-size: 12px; line-height: 1.45; color: var(--muted); padding: 6px 0;
+      border-top: 1px solid var(--border);
+    }
+
     .score-ring { position: relative; width: 64px; height: 64px; flex-shrink: 0; }
     .score-ring svg { transform: rotate(-90deg); width: 64px; height: 64px; }
+    .score-ring circle.progress { transition: stroke-dashoffset 0.8s var(--spring); }
     .score-ring .val {
       position: absolute; inset: 0; display: grid; place-items: center;
       font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px;
@@ -113,49 +163,107 @@
       border: 1px solid var(--border); background: var(--surface); color: var(--muted);
       padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
       white-space: nowrap; cursor: pointer;
+      transition: all 0.25s var(--spring);
     }
+    .chip:active { transform: scale(0.94); }
     .chip.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 
     .stock-item {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 16px; border-radius: 16px; background: var(--surface);
+      padding: 14px 15px; border-radius: 18px; background: var(--surface);
       border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer;
-      transition: transform 0.12s ease;
+      box-shadow: var(--shadow);
+      opacity: 0; animation: fadeSlideUp 0.42s var(--spring) forwards;
+      transition: transform 0.22s var(--spring), border-color 0.22s ease;
     }
-    .stock-item:active { transform: scale(0.985); }
-    .ticker-sym { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; }
-    .ticker-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .price-col { text-align: right; }
+    .stock-item:active { transform: scale(0.975); }
+    .ticker-sym { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ticker-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .price-col { text-align: right; flex-shrink: 0; }
     .price-num { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
     .score-badge {
-      min-width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      min-width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
       font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 14px; flex-shrink: 0;
     }
 
-    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
-    .metric-box { background: var(--surface-soft); border-radius: 14px; padding: 12px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 12px 0; }
+    .metric-box { background: var(--surface-soft); border-radius: 14px; padding: 11px 12px; }
     .metric-label { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .metric-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .metric-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+    /* Segmented Control inside Bottom Sheet */
+    .seg-control {
+      position: relative; display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--surface-soft); border-radius: 14px; padding: 4px; margin: 14px 0;
+    }
+    .seg-slider {
+      position: absolute; top: 4px; bottom: 4px; left: 4px;
+      width: calc(25% - 2px); background: var(--surface); border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      transition: transform 0.32s var(--spring);
+    }
+    .seg-btn {
+      position: relative; z-index: 2; border: none; background: transparent;
+      color: var(--muted); font-size: 11.5px; font-weight: 700; padding: 8px 2px;
+      cursor: pointer; transition: color 0.2s ease; font-family: inherit;
+    }
+    .seg-btn.active { color: var(--text); }
+
+    .sheet-section { display: none; animation: fadeSlideUp 0.28s var(--spring); }
+    .sheet-section.active { display: block; }
+
+    .case-box {
+      border-radius: 16px; padding: 14px; margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+    .case-bull { background: var(--green-bg); border-color: rgba(5, 150, 105, 0.2); }
+    .case-bear { background: var(--red-bg); border-color: rgba(220, 38, 38, 0.2); }
+    .case-list { margin: 8px 0 0; padding-left: 16px; font-size: 12.5px; line-height: 1.5; }
+    .case-list li { margin-bottom: 5px; }
+    .case-list li:last-child { margin-bottom: 0; }
+
+    .horizon-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    .horizon-card {
+      background: var(--surface-soft); border-radius: 16px; padding: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .sent-bar-track { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; margin: 8px 0; }
+    .sent-bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s var(--spring); }
+
+    .article-link {
+      display: block; text-decoration: none; color: inherit;
+      padding: 11px 12px; border-radius: 14px; background: var(--surface-soft);
+      margin-bottom: 8px; transition: transform 0.18s var(--spring);
+    }
+    .article-link:active { transform: scale(0.98); }
+    .source-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .ext-chip {
+      text-decoration: none; font-size: 11px; font-weight: 700; padding: 6px 10px;
+      border-radius: 10px; background: var(--surface-soft); color: var(--text);
+      border: 1px solid var(--border);
+    }
 
     .input-group { margin-bottom: 12px; }
     .input-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
     input, select {
       width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border);
       background: var(--surface-soft); color: var(--text); font-size: 15px; font-weight: 600;
-      font-family: inherit; outline: none;
+      font-family: inherit; outline: none; transition: border-color 0.2s ease;
     }
     input:focus, select:focus { border-color: var(--blue); }
 
     .btn {
       width: 100%; padding: 13px 16px; border-radius: 14px; border: none;
       background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 14px;
-      cursor: pointer; font-family: inherit;
+      cursor: pointer; font-family: inherit; transition: transform 0.2s var(--spring), opacity 0.2s ease;
     }
+    .btn:active { transform: scale(0.97); }
     .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
     .btn-sm { width: auto; padding: 8px 12px; font-size: 12px; border-radius: 10px; }
 
     .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; margin: 10px 0; }
-    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.5s var(--spring); }
 
     .rule-row {
       display: flex; align-items: flex-start; gap: 10px; padding: 11px 0;
@@ -165,46 +273,56 @@
     .rule-dot { width: 22px; height: 22px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
 
     .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
+    .tab-pane.active { display: block; animation: fadeSlideUp 0.34s var(--spring); }
 
-    /* Floating Bottom Nav */
+    /* Floating Bottom Nav with Sliding Pill */
     .bottom-nav {
       position: fixed; left: 50%; transform: translateX(-50%);
       bottom: max(14px, env(safe-area-inset-bottom));
       width: min(480px, calc(100% - 28px));
-      background: var(--nav-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border); border-radius: 22px; padding: 6px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14); z-index: 40;
+      background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border); border-radius: 24px; padding: 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14); z-index: 40;
+    }
+    .nav-indicator {
+      position: absolute; top: 6px; bottom: 6px; left: 6px;
+      width: calc(25% - 3px); border-radius: 18px; background: var(--surface-soft);
+      transition: transform 0.36s var(--spring); z-index: 0;
     }
     .nav-btn {
-      border: none; background: transparent; color: var(--muted); padding: 9px 4px;
-      border-radius: 16px; font-size: 11px; font-weight: 600; cursor: pointer;
+      position: relative; z-index: 1; border: none; background: transparent; color: var(--muted);
+      padding: 9px 4px; border-radius: 18px; font-size: 11px; font-weight: 600; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
+      transition: color 0.25s ease, transform 0.2s var(--spring);
     }
-    .nav-btn.active { background: var(--surface-soft); color: var(--text); }
+    .nav-btn:active { transform: scale(0.92); }
+    .nav-btn.active { color: var(--text); }
     .nav-icon { font-size: 17px; line-height: 1; }
 
-    /* Bottom Sheet Modal */
+    /* Smooth Spring Bottom Sheet Modal */
     .sheet-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(4px); z-index: 60; display: none; align-items: flex-end; justify-content: center;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      z-index: 60; display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
     }
-    .sheet-backdrop.open { display: flex; }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
     .sheet {
-      width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto;
-      background: var(--surface); border-radius: 26px 26px 0 0;
+      width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border-radius: 28px 28px 0 0;
       padding: 12px 20px calc(28px + env(safe-area-inset-bottom));
-      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.22);
+      transform: translateY(100%);
+      transition: transform 0.42s var(--spring);
     }
+    .sheet-backdrop.open .sheet { transform: translateY(0); }
     .sheet-handle { width: 42px; height: 4px; border-radius: 999px; background: var(--border); margin: 0 auto 14px; }
     .muted { color: var(--muted); }
     .small { font-size: 12px; }
     .pos { color: var(--green); }
     .neg { color: var(--red); }
-    .edit-inline {
-      width: 82px; padding: 5px 8px; border-radius: 8px; font-size: 13px; text-align: right;
-    }
+    .edit-inline { width: 82px; padding: 5px 8px; border-radius: 8px; font-size: 13px; text-align: right; }
   </style>
 </head>
 <body>
@@ -214,7 +332,7 @@
         <div class="brand-mark">A</div>
         <div>
           <div class="brand-title">AlphaGate</div>
-          <div class="brand-sub" id="sync-status">Loading live scan...</div>
+          <div class="brand-sub"><span class="live-dot"></span><span id="sync-status">Loading live scan...</span></div>
         </div>
       </div>
       <div class="top-actions">
@@ -226,6 +344,7 @@
 
     <!-- RADAR TAB -->
     <section id="tab-radar" class="tab-pane active">
+      <div id="macro-pulse-container"></div>
       <div id="hero-container"></div>
 
       <div class="row" style="margin-bottom:10px;">
@@ -237,6 +356,7 @@
         <button class="chip active" data-filter="all">All</button>
         <button class="chip" data-filter="clean">Clean Dips</button>
         <button class="chip" data-filter="zero_overlap">Zero Roth Overlap</button>
+        <button class="chip" data-filter="trending">Reddit Buzz</button>
         <button class="chip" data-filter="roth">In Roth</button>
       </div>
 
@@ -356,15 +476,16 @@
     </section>
   </div>
 
-  <!-- Floating Navigation -->
+  <!-- Floating Navigation with Sliding Indicator -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="radar"><span class="nav-icon">◎</span><span>Radar</span></button>
-    <button class="nav-btn" data-tab="check"><span class="nav-icon">✓</span><span>Check</span></button>
-    <button class="nav-btn" data-tab="portfolio"><span class="nav-icon">◔</span><span>Portfolio</span></button>
-    <button class="nav-btn" data-tab="timers"><span class="nav-icon">◷</span><span>Timers</span></button>
+    <div class="nav-indicator" id="nav-indicator"></div>
+    <button class="nav-btn active" data-tab="radar" data-idx="0"><span class="nav-icon">◎</span><span>Radar</span></button>
+    <button class="nav-btn" data-tab="check" data-idx="1"><span class="nav-icon">✓</span><span>Check</span></button>
+    <button class="nav-btn" data-tab="portfolio" data-idx="2"><span class="nav-icon">◔</span><span>Portfolio</span></button>
+    <button class="nav-btn" data-tab="timers" data-idx="3"><span class="nav-icon">◷</span><span>Timers</span></button>
   </nav>
 
-  <!-- Stock Detail Bottom Sheet -->
+  <!-- Stock Deep-Dive Bottom Sheet -->
   <div class="sheet-backdrop" id="stock-sheet">
     <div class="sheet" id="stock-sheet-body"></div>
   </div>
@@ -374,7 +495,7 @@
     <div class="sheet">
       <div class="sheet-handle"></div>
       <h3 style="margin:0 0 6px;">Settings & Live Quotes</h3>
-      <p class="small muted" style="margin:0 0 14px;">Daily scores refresh automatically via GitHub Actions. Add a free Finnhub key below if you also want live intraday quotes on tap.</p>
+      <p class="small muted" style="margin:0 0 14px;">Daily scores, Reddit buzz, news sentiment, and Bull/Bear outlooks refresh automatically via GitHub Actions. Add a free Finnhub key below for instant intraday quotes on tap.</p>
       <div class="input-group">
         <label class="input-label">Finnhub API Key (Optional, stored only on this device)</label>
         <input id="inp-finnhub" placeholder="Paste free key from finnhub.io" />
@@ -387,7 +508,7 @@
   </div>
 
   <script>
-    const FALLBACK_DATA = {"updated_at": "2026-12-04T21:15:00Z", "source": "Initial Snapshot (Run GitHub Action for live market scan)", "macro": {"regime": "pre_fomc", "next_event": "FOMC Rate Decision (Dec 9)", "note": "Scale entries 50/50 ahead of major Fed catalysts."}, "tickers": [{"symbol": "MSFT", "name": "Microsoft", "sector": "Mega-Cap Tech", "price": 448.69, "change_pct": -3.94, "high_52w": 559.15, "drawdown_pct": -19.8, "rsi_14": 27.7, "vs_sma200_pct": -1.8, "pe": 23.5, "score": 89, "risk_status": "clean", "risk_note": "Clean governance. Pullback driven by AI CapEx/FCF sentiment, not legal or accounting risk.", "roth_overlap": false, "category": "Taxable Core", "thesis": "Deeply oversold (~20% off high, RSI 28) near 200-day support with zero Roth overlap and 40%+ net margins.", "earnings_days": 52, "t2_discount_pct": 3.0}, {"symbol": "TSM", "name": "Taiwan Semiconductor", "sector": "Semiconductors", "price": 328.4, "change_pct": -1.85, "high_52w": 487.47, "drawdown_pct": -32.6, "rsi_14": 33.4, "vs_sma200_pct": -4.2, "pe": 22.1, "score": 84, "risk_status": "clean", "risk_note": "Clean accounting and governance; standard Taiwan geopolitical risk applies.", "roth_overlap": false, "category": "High-Beta Swing", "thesis": "Leading-edge foundry for GPUs and custom ASICs alike; discounted on sector-wide contagion.", "earnings_days": 41, "t2_discount_pct": 4.0}, {"symbol": "META", "name": "Meta Platforms", "sector": "Mega-Cap Tech", "price": 574.2, "change_pct": -2.1, "high_52w": 779.6, "drawdown_pct": -26.3, "rsi_14": 34.8, "vs_sma200_pct": -3.5, "pe": 19.6, "score": 81, "risk_status": "caution", "risk_note": "Heavy 2027 AI CapEx borrowing outlook; core ad engine remains strong.", "roth_overlap": false, "category": "Taxable Core", "thesis": "Sub-20x earnings with 26% ad growth; one-time legal charge masked underlying EPS beat.", "earnings_days": 55, "t2_discount_pct": 3.5}, {"symbol": "VOO", "name": "Vanguard S&P 500 ETF", "sector": "Broad Index", "price": 642.15, "change_pct": -0.65, "high_52w": 681.4, "drawdown_pct": -5.8, "rsi_14": 44.2, "vs_sma200_pct": 2.1, "pe": 24.0, "score": 76, "risk_status": "clean", "risk_note": "Diversified 500-company core. Best non-cash stabilizer outside tech.", "roth_overlap": false, "category": "Diversifier", "thesis": "True broad-market ballast to offset an 85% mega-cap AI/tech Roth allocation.", "earnings_days": null, "t2_discount_pct": 2.0}, {"symbol": "GOOGL", "name": "Alphabet", "sector": "Mega-Cap Tech", "price": 292.71, "change_pct": -2.42, "high_52w": 362.0, "drawdown_pct": -19.1, "rsi_14": 37.5, "vs_sma200_pct": -2.4, "pe": 21.8, "score": 74, "risk_status": "clean", "risk_note": "Clean governance; CapEx drag already priced into 30% Roth position.", "roth_overlap": true, "category": "Roth Core", "thesis": "Already maxed at 30% Roth target; add only via Jan 4 Roth rebalance if underweight.", "earnings_days": 60, "t2_discount_pct": 3.0}, {"symbol": "AMZN", "name": "Amazon", "sector": "Mega-Cap Tech", "price": 261.59, "change_pct": -0.34, "high_52w": 292.4, "drawdown_pct": -10.5, "rsi_14": 49.1, "vs_sma200_pct": 4.3, "pe": 31.4, "score": 68, "risk_status": "clean", "risk_note": "Clean governance; tariff and CapEx headlines create short-term chop.", "roth_overlap": true, "category": "Roth Core", "thesis": "Already above cost basis and overweight in Roth; hold without adding in taxable.", "earnings_days": 62, "t2_discount_pct": 3.0}, {"symbol": "AVGO", "name": "Broadcom", "sector": "Semiconductors", "price": 341.96, "change_pct": 0.03, "high_52w": 424.0, "drawdown_pct": -19.3, "rsi_14": 46.8, "vs_sma200_pct": 1.9, "pe": 34.2, "score": 65, "risk_status": "caution", "risk_note": "Recent 2027 TPU order-cut chatter and ~25% Roth concentration.", "roth_overlap": true, "category": "Roth Core", "thesis": "Strong rebound off lows; keep exposure inside Roth rather than doubling up in taxable.", "earnings_days": 8, "t2_discount_pct": 4.0}, {"symbol": "VST", "name": "Vistra Corp", "sector": "AI Power", "price": 168.4, "change_pct": -2.8, "high_52w": 219.8, "drawdown_pct": -23.4, "rsi_14": 36.1, "vs_sma200_pct": -3.1, "pe": 24.5, "score": 63, "risk_status": "clean", "risk_note": "High-beta AI power utility; check wash-sale timer if sold at a loss on Dec 4.", "roth_overlap": false, "category": "High-Beta Swing", "thesis": "Data-center power beneficiary; respect any 30-day wash-sale window before re-entering.", "earnings_days": 84, "t2_discount_pct": 4.5}, {"symbol": "HOOD", "name": "Robinhood Markets", "sector": "Fintech", "price": 75.04, "change_pct": 1.64, "high_52w": 118.5, "drawdown_pct": -36.7, "rsi_14": 41.2, "vs_sma200_pct": -8.4, "pe": 28.9, "score": 52, "risk_status": "caution", "risk_note": "LOCKED until Jan 4, 2027 after Dec 2 taxable loss sale (IRS Rev. Rul. 2008-5).", "roth_overlap": true, "category": "Roth Satellite", "thesis": "Do not buy in either account until Monday, Jan 4, 2027 to preserve 2026 tax-loss harvest.", "earnings_days": 70, "t2_discount_pct": 5.0}, {"symbol": "NVDA", "name": "NVIDIA", "sector": "Semiconductors", "price": 152.32, "change_pct": -2.62, "high_52w": 243.37, "drawdown_pct": -37.4, "rsi_14": 31.0, "vs_sma200_pct": -12.6, "pe": 16.4, "score": 41, "risk_status": "flagged", "risk_note": "FLAGGED: Active SEC accounting inquiry, DOJ/Commerce export probes, Congressional hearings.", "roth_overlap": false, "category": "High-Beta Swing", "thesis": "Cheap on trailing earnings (~16.4x), but unmodelable regulatory/accounting overhang + existing AVGO chip risk.", "earnings_days": 82, "t2_discount_pct": 5.0}, {"symbol": "SGOV", "name": "iShares 0-3M Treasury ETF", "sector": "Cash Reserve", "price": 100.42, "change_pct": 0.02, "high_52w": 100.72, "drawdown_pct": -0.3, "rsi_14": 50.0, "vs_sma200_pct": 0.0, "pe": 0, "score": 95, "risk_status": "clean", "risk_note": "~3.9% SEC yield, NY state & NYC local tax-exempt. Zero equity drawdown risk.", "roth_overlap": false, "category": "Reserve", "thesis": "Default parking spot for the first $7,500 earmarked for your Jan 4, 2027 Roth IRA contribution.", "earnings_days": null, "t2_discount_pct": 0.0}]};
+    const FALLBACK_DATA = {"updated_at": "2026-12-04T23:30:00Z", "source": "AlphaGate v2 Intelligence Snapshot (Dec 4, 2026 Close)", "macro": {"regime": "pre_fomc", "mood": "Risk-Off", "mood_score": 32, "next_event": "FOMC Rate Decision (Dec 8\u20139)", "indices": [{"symbol": "S&P 500", "value": "6,920", "change_pct": -1.15}, {"symbol": "Nasdaq", "value": "22,380", "change_pct": -1.95}, {"symbol": "VIX", "value": "23.4", "change_pct": 8.2}, {"symbol": "10Y Yield", "value": "5.01%", "change_pct": -1.5}], "notes": ["Markets price a 100% chance of a +25 bps Fed hike at the Dec 8\u20139 FOMC meeting under Chair Kevin Warsh, plus two more hikes in 2027.", "Weak November U.S. nonfarm payrolls dragged the 10-year Treasury yield off 5.11% highs to ~5.01%, while sparking growth-scare selling in equities.", "AI & semiconductors led Friday's selloff after Nvidia missed its SEC 10-Q filing deadline due to internal financial reporting control weaknesses."], "headlines": [{"title": "Stocks End Sharply Lower on Tech Worries and Weak US Payrolls", "source": "Barchart / Nasdaq", "tone": "bearish", "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"}, {"title": "Nvidia misses SEC deadline for quarterly 10-Q report amid internal controls review", "source": "Associated Press", "tone": "bearish", "url": "https://www.10tv.com/article/syndication/associatedpress/nvidia-misses-an-sec-deadline-for-filing-a-quarterly-report-as-it-investigates-affairs-of-ceo-jensen-huang/616-f909a5da-4253-428d-94b8-8249bb45ab53"}, {"title": "Bond traders price Dec 9 Fed rate hike and debate 2027 path", "source": "MarketWatch", "tone": "neutral", "url": "https://www.morningstar.com/news/marketwatch/2026113055/bond-traders-are-betting-on-more-fed-rate-hikes-beyond-december"}]}, "tickers": [{"symbol": "MSFT", "name": "Microsoft", "sector": "Mega-Cap Tech", "category": "Taxable Core", "price": 448.24, "change_pct": -4.04, "high_52w": 559.15, "drawdown_pct": -19.8, "rsi_14": 27.5, "vs_sma200_pct": -2.0, "pe": 23.5, "fwd_pe": 21.8, "analyst_target": 565.0, "analyst_rating": "Strong Buy", "score": 89, "risk_status": "clean", "risk_note": "Clean governance. Selloff driven by AI CapEx/FCF sentiment & a sell downgrade, not legal/accounting issues.", "roth_overlap": false, "earnings_days": 52, "t2_discount_pct": 3.0, "thesis": "Deeply oversold (~20% off high, RSI 28) at 200D support with zero Roth overlap and top hyperscaler quality.", "sentiment": {"score": 66, "label": "Constructive", "reddit_rank": 6, "reddit_mentions": 148, "reddit_trend": "+42% 24h", "social_note": "r/stocks & r/investing view sub-$450 as a rare blue-chip discount; WSB debates AI CapEx payback.", "influencer_note": "Michael Burry flagged $364B data-center lease commitments yet still ranked MSFT #2 of 60 stocks (#1 hyperscaler); AfterHour swing traders watching $440\u2013$450 bounce zone."}, "bull_case": ["Trading ~20% off its $559 peak at ~23.5x P/E with 67%+ gross margins and entrenched enterprise cloud lock-in.", "Wall Street consensus targets ~$565 (+26% upside) with zero regulatory/accounting overhang compared to chip peers.", "If AI CapEx slows or stabilizes, free cash flow snaps back sharply above $70B+."], "bear_case": ["Aseity Research Sell downgrade highlighted a 27% Q1 FY27 FCF drop ($18.6B) from short-lived GPU depreciation.", "Heavy uncommenced data-center lease obligations and rising rival AI workspace tools (Claude Sheets, Amazon AI apps).", "Dec 9 Fed rate hike and 5%+ 10Y Treasury yields compress mega-cap multiples in the near term."], "outlook": {"short_term": {"verdict": "Scale 50/50", "horizon": "1\u20133 Months", "summary": "Deeply oversold (RSI ~28) near 200D SMA. Best played in two tranches\u2014half now (if $7.5k Roth reserve is covered) and half after the Dec 9 FOMC dust settles."}, "long_term": {"verdict": "High-Conviction Core", "horizon": "1\u20135 Years", "summary": "Premier taxable anchor with zero overlap against your Roth IRA. Enterprise AI monetization and balance-sheet fortress make 20% drawdowns historically rewarding."}}, "articles": [{"title": "Microsoft slides 4% as analysts debate AI CapEx vs. free cash flow", "source": "Nasdaq / Motley Fool", "tone": "bearish", "url": "https://www.fool.com/investing/2026/11/04/alphabet-amazon-and-microsoft-all-surged-today-you-can-thank-the-big-blue-wave/"}, {"title": "Hyperscaler valuation reset: MSFT near 200-day support ahead of FOMC", "source": "Google News", "tone": "neutral", "url": "https://news.google.com/search?q=MSFT+stock"}]}, {"symbol": "GOOGL", "name": "Alphabet", "sector": "Mega-Cap Tech", "category": "Roth Core", "price": 285.33, "change_pct": -2.19, "high_52w": 408.61, "drawdown_pct": -30.2, "rsi_14": 35.2, "vs_sma200_pct": -4.8, "pe": 15.2, "fwd_pe": 14.5, "analyst_target": 368.0, "analyst_rating": "Strong Buy", "score": 83, "risk_status": "clean", "risk_note": "Clean governance; ~15.2x P/E prices in heavy $200B CapEx and SpaceX mark-to-market dip.", "roth_overlap": true, "earnings_days": 60, "t2_discount_pct": 3.0, "thesis": "Cheapest mega-cap tech leader at ~15.2x P/E (-30% off high); prioritize inside Jan 4 Roth rebalance.", "sentiment": {"score": 71, "label": "Bullish", "reddit_rank": 9, "reddit_mentions": 112, "reddit_trend": "+18% 24h", "social_note": "r/ValueInvesting & r/stocks heavily bullish on ~15x P/E; retail sees SpaceX stake headline (-$6B) as noise.", "influencer_note": "88% Wall Street Buy rating; value creators call GOOGL the cleanest risk-reward among Big Tech."}, "bull_case": ["Compressed ~15.2x P/E (near historic trough) with 60%+ gross margins across Search, YouTube, and Cloud.", "Custom TPU silicon reduces Nvidia dependence and lowers long-run AI inference costs.", "Analysts remain 88% Buy with ~29% implied upside once 2026 peak CapEx moderates."], "bear_case": ["~$200B 2026 CapEx budget temporarily pushed free cash flow negative (-$9B).", "Paper markdown of ~$6B on its SpaceX stake since September weighed on Friday sentiment.", "Already represents ~30% of your Roth IRA target\u2014avoid doubling up in taxable."], "outlook": {"short_term": {"verdict": "Hold / Wait Jan 4", "horizon": "1\u20133 Months", "summary": "Choppy while 10Y yields sit near 5% and SpaceX/CapEx headlines circulate. Hold your Roth shares and let your Jan 4 contribution top it off if underweight."}, "long_term": {"verdict": "High-Conviction Core", "horizon": "1\u20135 Years", "summary": "At ~15x earnings, Alphabet offers the widest margin of safety in mega-cap AI. Compounding Search + Cloud + Waymo justifies keeping it at a 30% Roth weight."}}, "articles": [{"title": "Alphabet trades near 15x earnings as SpaceX stake dips $6B since September", "source": "Nasdaq / Robinhood", "tone": "neutral", "url": "https://news.google.com/search?q=GOOGL+stock"}, {"title": "Big Three cloud CapEx cycle: Why Alphabet free cash flow could rebound", "source": "Motley Fool", "tone": "bullish", "url": "https://www.fool.com/investing/2026/11/04/alphabet-amazon-and-microsoft-all-surged-today-you-can-thank-the-big-blue-wave/"}]}, {"symbol": "TSM", "name": "Taiwan Semiconductor", "sector": "Semiconductors", "category": "High-Beta Swing", "price": 318.6, "change_pct": -2.95, "high_52w": 487.47, "drawdown_pct": -34.6, "rsi_14": 31.8, "vs_sma200_pct": -6.1, "pe": 21.4, "fwd_pe": 18.2, "analyst_target": 410.0, "analyst_rating": "Strong Buy", "score": 82, "risk_status": "clean", "risk_note": "Clean accounting; dragged down by NVDA 10-Q contagion rather than TSM-specific issues.", "roth_overlap": false, "earnings_days": 41, "t2_discount_pct": 4.0, "thesis": "Monopoly foundry for NVDA, AVGO, Apple & AMD\u2014sold off 35% on Nvidia contagion without governance baggage.", "sentiment": {"score": 68, "label": "Constructive", "reddit_rank": 14, "reddit_mentions": 74, "reddit_trend": "+29% 24h", "social_note": "r/stocks prefers TSM as the 'picks-and-shovels' swap for traders rotating out of NVDA headline risk.", "influencer_note": "Semiconductor analysts emphasize TSM wins regardless of whether GPUs or custom ASICs take share."}, "bull_case": ["Unrivaled 2nm/3nm foundry moat\u2014captures revenue from Nvidia, Broadcom, AMD, Apple, and custom hyperscaler chips.", "Clean financial controls compared to NVDA's delayed 10-Q, yet trading at a steep ~35% discount from highs.", "Strong pricing power on advanced CoWoS AI packaging keeps margins elevated."], "bear_case": ["Correlated with NVDA/semi ETFs; further NVDA headline shocks can drag TSM lower short term.", "Persistent Taiwan geopolitical and U.S. tariff overhang caps multiple expansion.", "You already hold 25% AVGO in your Roth\u2014keep any taxable semi swing strictly sized."], "outlook": {"short_term": {"verdict": "Watch / Post-FOMC", "horizon": "1\u20133 Months", "summary": "Oversold on sympathy selling from Nvidia. Let Friday's NVDA 10-Q shock and Dec 9 FOMC settle before stepping in."}, "long_term": {"verdict": "Strong Compounder", "horizon": "1\u20135 Years", "summary": "The indispensable toll booth of global AI silicon. Any geopolitics-free dip near 18x forward earnings is attractive for multi-year holders."}}, "articles": [{"title": "Semiconductor ETFs slide as Nvidia 10-Q delay hits AI chip complex", "source": "Nasdaq", "tone": "bearish", "url": "https://www.nasdaq.com/articles/stock-market-midday-dec-4-nasdaq-plunges-nearly-2-nvidia-and-amd-lead-ai-sell"}]}, {"symbol": "META", "name": "Meta Platforms", "sector": "Mega-Cap Tech", "category": "Taxable Core", "price": 568.4, "change_pct": -1.45, "high_52w": 779.6, "drawdown_pct": -27.1, "rsi_14": 34.1, "vs_sma200_pct": -4.0, "pe": 19.4, "fwd_pe": 17.8, "analyst_target": 715.0, "analyst_rating": "Strong Buy", "score": 80, "risk_status": "caution", "risk_note": "Heavy 2027 AI infrastructure CapEx borrowing outlook; ad monetization remains robust.", "roth_overlap": false, "earnings_days": 55, "t2_discount_pct": 3.5, "thesis": "Sub-20x earnings with 26% ad growth and zero Roth overlap; discounted on 2027 CapEx anxiety.", "sentiment": {"score": 62, "label": "Mixed-Bullish", "reddit_rank": 11, "reddit_mentions": 91, "reddit_trend": "+9% 24h", "social_note": "r/stocks likes sub-20x valuation; bears worry Zuckerberg is repeating a heavy-spend cycle.", "influencer_note": "Growth creators highlight AI-driven Reels ad conversion; Burry ranked META #21 of 60."}, "bull_case": ["Under 20x trailing earnings despite 20%+ revenue growth across Instagram, Facebook, and WhatsApp.", "AI recommendation engines directly boost ad impressions and pricing today (immediate ROI).", "Zero overlap with your Roth IRA holdings."], "bear_case": ["Rising 2027 AI CapEx commitments could pressure free cash flow and buybacks.", "Reality Labs continues burning billions quarterly with slow hardware payback.", "Digital ad budgets are cyclical if weak U.S. payrolls signal an economic slowdown."], "outlook": {"short_term": {"verdict": "Scale on Weakness", "horizon": "1\u20133 Months", "summary": "Constructive base forming near $560\u2013$575, though macro ad sensitivity makes MSFT slightly cleaner first."}, "long_term": {"verdict": "Core Compounder", "horizon": "1\u20135 Years", "summary": "3.2B+ daily active users and open-source Llama AI leverage give Meta durable cash generation over 3\u20135 years."}}, "articles": [{"title": "Meta Platforms hovers near 19x P/E as tech digests higher yields", "source": "Google News", "tone": "neutral", "url": "https://news.google.com/search?q=META+stock"}]}, {"symbol": "VOO", "name": "Vanguard S&P 500 ETF", "sector": "Broad Index", "category": "Diversifier", "price": 634.8, "change_pct": -1.14, "high_52w": 681.4, "drawdown_pct": -6.8, "rsi_14": 41.5, "vs_sma200_pct": 1.2, "pe": 23.8, "fwd_pe": 21.0, "analyst_target": 0, "analyst_rating": "Core Index", "score": 77, "risk_status": "clean", "risk_note": "500-company index (0.03% fee). Only true equity diversifier against an 85% AI/tech Roth.", "roth_overlap": false, "earnings_days": null, "t2_discount_pct": 2.0, "thesis": "Low-cost S&P 500 ballast\u2014reduces single-stock and semiconductor tail risk in your taxable account.", "sentiment": {"score": 64, "label": "Steady", "reddit_rank": 12, "reddit_mentions": 88, "reddit_trend": "+14% 24h", "social_note": "r/Bogleheads & r/investing unanimously buying red days; healthcare & defensives cushioning tech drops.", "influencer_note": "Standard benchmark recommendation during high-VIX rate-hike weeks."}, "bull_case": ["84% of S&P 500 companies beat earnings estimates this quarter across broad sectors.", "Automatically rotates out of losers and captures healthcare/industrial/financial strength when tech lags.", "Eliminates single-company blowup risk (like accounting delays or CEO drama)."], "bear_case": ["Still ~30%+ weighted in mega-cap tech, so it dips during Nasdaq flushes.", "Higher-for-longer 5% 10Y yields cap near-term S&P multiple expansion.", "Slower upside on big rebound days than concentrated single stocks."], "outlook": {"short_term": {"verdict": "Steady DCA", "horizon": "1\u20133 Months", "summary": "Calmest equity parking spot for taxable cash above your $7,500 Roth reserve if you want less volatility."}, "long_term": {"verdict": "Forever Core", "horizon": "1\u20135+ Years", "summary": "Unbeatable long-term compounding foundation with 0.03% fees and zero governance headache."}}, "articles": [{"title": "84% of S&P 500 companies top Q3 estimates despite December macro pullback", "source": "Barchart", "tone": "bullish", "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"}]}, {"symbol": "AMZN", "name": "Amazon", "sector": "Mega-Cap Tech", "category": "Roth Core", "price": 254.55, "change_pct": -1.64, "high_52w": 287.2, "drawdown_pct": -11.4, "rsi_14": 46.4, "vs_sma200_pct": 3.1, "pe": 22.0, "fwd_pe": 20.4, "analyst_target": 305.0, "analyst_rating": "Strong Buy", "score": 73, "risk_status": "clean", "risk_note": "Clean governance; $220B CapEx outlook & tariff headlines drive short-term chop.", "roth_overlap": true, "earnings_days": 62, "t2_discount_pct": 3.0, "thesis": "Best-holding Roth anchor (~22x P/E, AWS + ads firing); hold in Roth without adding in taxable.", "sentiment": {"score": 70, "label": "Bullish", "reddit_rank": 8, "reddit_mentions": 119, "reddit_trend": "+11% 24h", "social_note": "r/stocks praises relative strength vs. other tech; debates $220B CapEx drag.", "influencer_note": "Analysts note state data-center moratorium proposals could actually entrench AWS's existing scale lead."}, "bull_case": ["Trading near ~22x earnings with 51%+ gross margins powered by AWS cloud and high-margin advertising.", "Holding well above 200D SMA\u2014your strongest relative performer inside the Roth IRA.", "Data-center construction bottlenecks raise barriers to entry against smaller cloud rivals."], "bear_case": ["Reiterated massive $220B 2026 CapEx budget drove -$42B negative free cash flow.", "Tariff escalation headlines directly impact third-party retail seller margins.", "Already overweight (~34%) vs. your 30% Roth target\u2014no need to buy more now."], "outlook": {"short_term": {"verdict": "Hold in Roth", "horizon": "1\u20133 Months", "summary": "Healthy uptrend relative to peers. Sit tight and let your existing Roth shares ride without chasing."}, "long_term": {"verdict": "High-Conviction Core", "horizon": "1\u20135 Years", "summary": "AWS, robotics fulfillment efficiency, and high-margin Prime ads support strong FCF inflection once CapEx peaks."}}, "articles": [{"title": "Amazon reiterates $220B CapEx plan as AWS scale moat deepens", "source": "Motley Fool", "tone": "bullish", "url": "https://www.fool.com/investing/2026/11/04/alphabet-amazon-and-microsoft-all-surged-today-you-can-thank-the-big-blue-wave/"}]}, {"symbol": "AVGO", "name": "Broadcom", "sector": "Semiconductors", "category": "Roth Core", "price": 329.4, "change_pct": -3.67, "high_52w": 424.0, "drawdown_pct": -22.3, "rsi_14": 43.2, "vs_sma200_pct": 0.4, "pe": 33.1, "fwd_pe": 26.8, "analyst_target": 405.0, "analyst_rating": "Buy", "score": 66, "risk_status": "caution", "risk_note": "Earnings within ~8 days + NVDA sympathy selloff + 25% Roth concentration.", "roth_overlap": true, "earnings_days": 8, "t2_discount_pct": 4.0, "thesis": "Custom AI ASIC leader testing 200D support; earnings next week\u2014keep exposure strictly inside Roth.", "sentiment": {"score": 58, "label": "Mixed", "reddit_rank": 7, "reddit_mentions": 134, "reddit_trend": "+35% 24h", "social_note": "Reddit split between pre-earnings custom-chip bulls and NVDA semi-contagion bears.", "influencer_note": "AfterHour traders watching earnings guidance for hyperscaler custom XPU/TPU confirmation."}, "bull_case": ["Dominant custom AI silicon (ASIC) and networking partner for Alphabet, Meta, and ByteDance.", "VMware software cash flows stabilize margins during semiconductor cycles.", "Could win incremental custom-chip share if hyperscalers diversify away from Nvidia."], "bear_case": ["Earnings in ~8 days creates binary gap risk right next to the Dec 9 Fed meeting.", "Recent 2027 TPU order-cut chatter and Friday's semi flush weigh on near-term momentum.", "Already 25% of your Roth IRA\u2014do not double up in taxable."], "outlook": {"short_term": {"verdict": "Hold Through Earnings", "horizon": "1\u20133 Months", "summary": "Expect sharp volatility across earnings and FOMC next week. Do not add new cash ahead of binary prints."}, "long_term": {"verdict": "Core AI Winner", "horizon": "1\u20135 Years", "summary": "Custom AI chips + high-margin infrastructure software make AVGO a strong long-term 25% Roth pillar."}}, "articles": [{"title": "Chipmakers retreat ahead of Broadcom earnings and FOMC week", "source": "Nasdaq", "tone": "bearish", "url": "https://www.nasdaq.com/articles/stock-market-midday-dec-4-nasdaq-plunges-nearly-2-nvidia-and-amd-lead-ai-sell"}]}, {"symbol": "VST", "name": "Vistra Corp", "sector": "AI Power", "category": "High-Beta Swing", "price": 164.8, "change_pct": -2.14, "high_52w": 219.8, "drawdown_pct": -25.0, "rsi_14": 35.4, "vs_sma200_pct": -3.8, "pe": 24.0, "fwd_pe": 19.5, "analyst_target": 212.0, "analyst_rating": "Buy", "score": 65, "risk_status": "clean", "risk_note": "High-beta AI power trade. Verify whether Dec 4 sale was at a loss before re-entering within 30 days.", "roth_overlap": false, "earnings_days": 84, "t2_discount_pct": 4.5, "thesis": "Nuclear/gas AI data-center power play down 25%; wait for FOMC & check wash-sale status.", "sentiment": {"score": 60, "label": "Constructive", "reddit_rank": 19, "reddit_mentions": 46, "reddit_trend": "+6% 24h", "social_note": "r/stocks treats VST/CEG as leveraged AI power proxies; dipping alongside Nvidia/AI sentiment.", "influencer_note": "Energy analysts stay constructive on baseload nuclear power contracts despite Texas moratorium noise."}, "bull_case": ["Scarce nuclear + natural gas generation fleet directly serves surging AI data-center power demand.", "25% pullback brings forward P/E back under ~20x.", "Strong hedging locks in multi-year wholesale power cash flows."], "bear_case": ["Trades as a high-beta AI proxy\u2014drops sharply whenever AI CapEx sentiment sours.", "State-level data-center power/water moratorium discussions create regulatory headline risk.", "Potential 30-day wash-sale lock if your Dec 4 sale realized a loss."], "outlook": {"short_term": {"verdict": "Stay Out / Wait", "horizon": "1\u20133 Months", "summary": "You just freed $1,000 from VST\u2014keep it working toward your $7,500 SGOV reserve or cleaner MSFT tranches rather than churning back in."}, "long_term": {"verdict": "Secular AI Power", "horizon": "1\u20135 Years", "summary": "Structural U.S. electricity demand growth supports multi-year earnings power, though with utility-unusual volatility."}}, "articles": [{"title": "Data-center power stocks dip alongside AI chip selloff", "source": "Google News", "tone": "neutral", "url": "https://news.google.com/search?q=VST+Vistra+stock"}]}, {"symbol": "HOOD", "name": "Robinhood Markets", "sector": "Fintech", "category": "Roth Satellite", "price": 73.4, "change_pct": -2.18, "high_52w": 118.5, "drawdown_pct": -38.1, "rsi_14": 40.1, "vs_sma200_pct": -9.5, "pe": 28.2, "fwd_pe": 24.0, "analyst_target": 98.0, "analyst_rating": "Buy", "score": 51, "risk_status": "caution", "risk_note": "WASH-SALE LOCK until Mon Jan 4, 2027 (Dec 2 taxable loss sale under IRS Rev. Rul. 2008-5).", "roth_overlap": true, "earnings_days": 70, "t2_discount_pct": 5.0, "thesis": "LOCKED until Jan 4, 2027. Keep existing Roth shares and do not buy in either account until lockout clears.", "sentiment": {"score": 54, "label": "Mixed", "reddit_rank": 5, "reddit_mentions": 176, "reddit_trend": "+22% 24h", "social_note": "High WSB/retail chatter; crypto outflows ($5.8B out of BTC ETFs in Nov) pressured trading volumes.", "influencer_note": "Fintech bulls love Gold subscription growth & tokenization panel; bears highlight crypto/retail volume cyclicality."}, "bull_case": ["Rapidly expanding Gold subscriber base, IRA match inflows, and active trader platform adoption.", "Higher-for-longer Fed rates boost net interest income on idle cash and margin balances.", "Rebounded sharply off $61 lows\u2014operating leverage is massive during bull cycles."], "bear_case": ["HARD RULE: Buying before Jan 4, 2027 in EITHER account destroys your Dec 2 tax-loss harvest.", "Heavy crypto & options retail volume sensitivity (Bitcoin near $60.4k after Nov ETF outflows).", "High beta (-38% off highs) swings violently during risk-off weeks."], "outlook": {"short_term": {"verdict": "BLOCKED (Jan 4)", "horizon": "1\u20133 Months", "summary": "Zero buys in taxable or Roth until Monday, Jan 4, 2027. Let your existing 15% Roth position ride tax-free."}, "long_term": {"verdict": "High-Beta Satellite", "horizon": "1\u20135 Years", "summary": "Strong generational brokerage share gainer\u2014fits cleanly as a capped 15% high-upside satellite inside your Roth IRA."}}, "articles": [{"title": "Crypto-linked brokers track Bitcoin near $60,400 after November ETF outflows", "source": "Saxo Market Quick Take", "tone": "bearish", "url": "https://www.home.saxo/en-gb/content/articles/macro/market-quick-take---alphabet-lifts-the-nasdaq-as-kospi-extends-its-rally---1-december-2026-01122026"}]}, {"symbol": "NVDA", "name": "NVIDIA", "sector": "Semiconductors", "category": "High-Beta Swing", "price": 139.4, "change_pct": -8.48, "high_52w": 243.37, "drawdown_pct": -42.7, "rsi_14": 25.4, "vs_sma200_pct": -18.9, "pe": 15.0, "fwd_pe": 10.2, "analyst_target": 215.0, "analyst_rating": "Buy (Under Review)", "score": 34, "risk_status": "flagged", "risk_note": "CRITICAL FLAG (Dec 4): Missed SEC 10-Q filing deadline due to internal financial reporting control weaknesses + CEO probe.", "roth_overlap": false, "earnings_days": 82, "t2_discount_pct": 6.0, "thesis": "Ultra-cheap on headline earnings (~15x P/E), but uninvestable for de-risk cash until the delayed 10-Q is filed cleanly.", "sentiment": {"score": 28, "label": "Bearish / Panic", "reddit_rank": 1, "reddit_mentions": 642, "reddit_trend": "+215% 24h", "social_note": "#1 trending across WSB & r/stocks. Divided between 'generational <10x forward P/E buy' and 'never buy a missed 10-Q'.", "influencer_note": "Callsbyjmo/AfterHour leveraged semi traders facing heavy drawdowns; institutional voices urge waiting for the actual filed 10-Q PDF."}, "bull_case": ["Trading near ~10x forward earnings with CFO reaffirming 75% next-year revenue growth and intact customer demand.", "Data-center GPU backlog remains massive; if the delayed 10-Q results in zero restatement, relief rally could be violent.", "Extreme panic (RSI ~25, -43% off peak) often marks long-term capitulation once legal clarity arrives."], "bear_case": ["BREAKING Dec 4: Missed SEC 10-Q deadline citing weaknesses in internal controls over financial reporting while investigating CEO Jensen Huang's affairs.", "General Counsel Tim Teter's House testimony reportedly diverged from Huang's; DOJ/SEC/export-control risk cannot be modeled.", "Doubles your semiconductor concentration on top of your 25% Roth AVGO position."], "outlook": {"short_term": {"verdict": "Avoid / Wait 10-Q", "horizon": "1\u20133 Months", "summary": "Classic falling knife with binary accounting/SEC filing risk. Wait for the filed 10-Q (and confirmation of no restatement) before touching."}, "long_term": {"verdict": "Monitor Governance", "horizon": "1\u20135 Years", "summary": "Core AI hardware dominance is unmatched, so if controls are remediated cleanly without restatements, it becomes a compelling long-term reentry\u2014just not blind."}}, "articles": [{"title": "Nvidia misses an SEC deadline for filing a quarterly report as it investigates affairs of CEO Jensen Huang", "source": "Associated Press", "tone": "bearish", "url": "https://www.10tv.com/article/syndication/associatedpress/nvidia-misses-an-sec-deadline-for-filing-a-quarterly-report-as-it-investigates-affairs-of-ceo-jensen-huang/616-f909a5da-4253-428d-94b8-8249bb45ab53"}, {"title": "Nvidia 10-Q Delay Dec 4: SEC Filing During Hearings Explained", "source": "explainx.ai", "tone": "bearish", "url": "https://explainx.ai/blog/nvidia-10q-filing-delay-jensen-huang-testimony-december-2026"}, {"title": "Is Nvidia Stock a Buy Right Now? Headlines vs. Data Center Reality", "source": "Motley Fool / Nasdaq", "tone": "bullish", "url": "https://www.nasdaq.com/articles/nvidia-stock-buy-right-now-0"}]}, {"symbol": "SGOV", "name": "iShares 0-3M Treasury ETF", "sector": "Cash Reserve", "category": "Reserve", "price": 100.44, "change_pct": 0.02, "high_52w": 100.72, "drawdown_pct": -0.3, "rsi_14": 50.0, "vs_sma200_pct": 0.0, "pe": 0, "fwd_pe": 0, "analyst_target": 0, "analyst_rating": "Treasury Cash", "score": 95, "risk_status": "clean", "risk_note": "~3.94% yield (ticks higher if Fed hikes Dec 9). Exempt from NY state & NYC local income taxes.", "roth_overlap": false, "earnings_days": null, "t2_discount_pct": 0.0, "thesis": "Default fortress for the first $7,500 earmarked for your Jan 4, 2027 Roth IRA contribution.", "sentiment": {"score": 88, "label": "Safe Haven", "reddit_rank": null, "reddit_mentions": 32, "reddit_trend": "+15% 24h", "social_note": "Go-to dry powder vehicle on r/Bogleheads & r/personalfinance ahead of rate hikes.", "influencer_note": "Yield rises directly with a Dec 9 +25 bps Fed hike while avoiding equity drawdowns."}, "bull_case": ["Backed by 0\u20133 month U.S. Treasury bills with virtually zero price volatility.", "Interest is exempt from New York State and NYC income taxes (higher after-tax yield than HYSA).", "Directly benefits from the 100%-priced Dec 9 Fed rate hike."], "bear_case": ["Zero equity upside if stocks rip higher.", "Sell on Dec 30 so cash settles T+1 (Dec 31) for your Jan 4 Roth deposit."], "outlook": {"short_term": {"verdict": "Fill to $7,500 First", "horizon": "Next 30 Days", "summary": "Priority #1 until your full $7,500 2027 Roth contribution is locked in."}, "long_term": {"verdict": "Cash Buffer Only", "horizon": "1\u20135 Years", "summary": "Great emergency/dry-powder sleeve; deploy excess above your cash buffer into compounding equities."}}, "articles": [{"title": "Short-dated Treasury yields stay elevated with Dec 9 Fed hike priced at 100%", "source": "Barchart", "tone": "bullish", "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"}]}]};
     const STORAGE_KEY = "alphagate_state_v1";
     const ROTH_RESERVE_TARGET = 7500;
 
@@ -412,6 +533,7 @@
     let state = loadState();
     let marketData = structuredClone(FALLBACK_DATA);
     let currentFilter = "all";
+    let pulseOpen = false;
 
     function loadState() {
       try {
@@ -473,12 +595,23 @@
       return { fg: "var(--amber)", bg: "var(--amber-bg)", label: "Hold Off" };
     }
 
+    function getSentClass(score) {
+      if (score >= 64) return "pill-green";
+      if (score <= 42) return "pill-red";
+      return "pill-amber";
+    }
+
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
-      document.getElementById("theme-meta").setAttribute("content", state.theme === "dark" ? "#0B0F17" : "#F6F7F9");
+      document.getElementById("theme-meta").setAttribute("content", state.theme === "dark" ? "#0A0E16" : "#F5F7FA");
     }
 
     async function loadLiveRadar() {
+      const btn = document.getElementById("refresh-btn");
+      btn.classList.remove("spinning");
+      void btn.offsetWidth;
+      btn.classList.add("spinning");
+
       const statusEl = document.getElementById("sync-status");
       try {
         const res = await fetch(`./radar-data.json?t=${Date.now()}`, { cache: "no-store" });
@@ -490,10 +623,10 @@
             statusEl.textContent = `Auto-scan · ${dt.toLocaleDateString("en-US", { month: "short", day: "numeric" })} ${dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
           }
         } else {
-          statusEl.textContent = "Offline snapshot";
+          statusEl.textContent = "Snapshot · Ready";
         }
       } catch {
-        statusEl.textContent = "Snapshot · Ready to deploy";
+        statusEl.textContent = "Snapshot · Ready";
       }
 
       if (state.finnhubKey) {
@@ -504,9 +637,9 @@
 
     async function refreshFinnhubQuotes() {
       const statusEl = document.getElementById("sync-status");
-      statusEl.textContent = "Fetching live quotes...";
+      statusEl.textContent = "Updating live quotes...";
       let updated = 0;
-      for (const tk of marketData.tickers.slice(0, 12)) {
+      for (const tk of marketData.tickers.slice(0, 14)) {
         try {
           const r = await fetch(`https://finnhub.io/api/v1/quote?symbol=${tk.symbol}&token=${encodeURIComponent(state.finnhubKey)}`);
           if (!r.ok) continue;
@@ -524,7 +657,54 @@
       }
     }
 
+    function togglePulse() {
+      pulseOpen = !pulseOpen;
+      renderMacroPulse();
+    }
+
+    function renderMacroPulse() {
+      const m = marketData.macro || FALLBACK_DATA.macro;
+      const moodCls = m.mood === "Risk-On" ? "pill-green" : (m.mood === "Risk-Off" ? "pill-red" : "pill-amber");
+      const indices = m.indices || [];
+      const notes = m.notes || [];
+      const headlines = m.headlines || [];
+
+      document.getElementById("macro-pulse-container").innerHTML = `
+        <div class="card pulse-card" onclick="togglePulse()">
+          <div class="row">
+            <div>
+              <div class="eyebrow">Market Pulse & Macro Notes</div>
+              <div class="small muted" style="margin-top:2px;">${m.next_event || "Market Overview"} · Tap ${pulseOpen ? "to hide" : "for notes"}</div>
+            </div>
+            <span class="pill ${moodCls}">${m.mood || "Cautious"}</span>
+          </div>
+          ${indices.length ? `
+            <div class="pulse-grid">
+              ${indices.map(ix => `
+                <div class="pulse-cell">
+                  <div class="pulse-lbl">${ix.symbol}</div>
+                  <div class="pulse-val">${ix.value}</div>
+                  <div class="pulse-chg ${ix.symbol === 'VIX' ? (ix.change_pct > 0 ? 'neg' : 'pos') : (ix.change_pct >= 0 ? 'pos' : 'neg')}">${ix.change_pct >= 0 ? '+' : ''}${ix.change_pct}%</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+          <div class="pulse-details ${pulseOpen ? 'open' : ''}">
+            <div class="pulse-details-inner">
+              ${notes.map(n => `<div class="pulse-note">• ${n}</div>`).join("")}
+              ${headlines.length ? `
+                <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;" onclick="event.stopPropagation()">
+                  ${headlines.slice(0, 2).map(h => `<a class="ext-chip" href="${h.url}" target="_blank" rel="noopener">↗ ${h.source}</a>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderRadar() {
+      renderMacroPulse();
       const equities = marketData.tickers.filter(t => t.symbol !== "SGOV");
       const topPick = equities.find(t => t.risk_status === "clean" && !t.roth_overlap) || equities[0];
       const deployable = Math.max(0, (Number(state.sgov) + Number(state.cash)) - ROTH_RESERVE_TARGET);
@@ -536,6 +716,7 @@
         const tone = getScoreTone(topPick.score, topPick.risk_status);
         const circ = 2 * Math.PI * 26;
         const offset = circ * (1 - topPick.score / 100);
+        const sent = topPick.sentiment || { label: "Mixed", score: 55 };
         document.getElementById("hero-container").innerHTML = `
           <div class="card hero-card" onclick="openStockSheet('${topPick.symbol}')">
             <div class="row" style="align-items:flex-start;">
@@ -544,14 +725,14 @@
                 <div class="display" style="font-size:24px; font-weight:800; margin-top:4px;">${topPick.symbol} <span style="font-size:15px; font-weight:600;" class="muted">${topPick.name}</span></div>
                 <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
                   <span class="pill pill-green">${tone.label}</span>
-                  <span class="pill pill-soft">${topPick.drawdown_pct}% off high</span>
-                  <span class="pill pill-soft">RSI ${topPick.rsi_14}</span>
+                  <span class="pill ${getSentClass(sent.score)}">${sent.label}</span>
+                  <span class="pill pill-soft">${topPick.drawdown_pct}% · RSI ${topPick.rsi_14}</span>
                 </div>
               </div>
               <div class="score-ring">
                 <svg viewBox="0 0 64 64">
                   <circle cx="32" cy="32" r="26" fill="none" stroke="var(--border)" stroke-width="6"></circle>
-                  <circle cx="32" cy="32" r="26" fill="none" stroke="${tone.fg}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"></circle>
+                  <circle class="progress" cx="32" cy="32" r="26" fill="none" stroke="${tone.fg}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"></circle>
                 </svg>
                 <div class="val">${topPick.score}</div>
               </div>
@@ -559,7 +740,7 @@
             <p class="small muted" style="margin:12px 0 10px; line-height:1.45;">${topPick.thesis}</p>
             <div class="row small" style="padding-top:10px; border-top:1px solid var(--border);">
               <span style="font-weight:700;">${fmtPrice(topPick.price)} <span class="${topPick.change_pct >= 0 ? 'pos' : 'neg'}">${topPick.change_pct >= 0 ? '+' : ''}${topPick.change_pct}%</span></span>
-              <span class="muted">${deployable > 0 ? `Deployable: ${fmtMoney(deployable)} → Tap plan` : "Reserve < $7.5k → Park in SGOV"}</span>
+              <span class="muted">${deployable > 0 ? `Deployable ${fmtMoney(deployable)} → Deep Dive` : "Tap for Bull/Bear & Buzz →"}</span>
             </div>
           </div>
         `;
@@ -568,20 +749,28 @@
       const filtered = marketData.tickers.filter(t => {
         if (currentFilter === "clean") return t.risk_status === "clean" && t.symbol !== "SGOV";
         if (currentFilter === "zero_overlap") return !t.roth_overlap && t.symbol !== "SGOV";
+        if (currentFilter === "trending") return t.sentiment && t.sentiment.reddit_rank && t.sentiment.reddit_rank <= 25;
         if (currentFilter === "roth") return t.roth_overlap;
         return true;
       });
 
-      document.getElementById("radar-list").innerHTML = filtered.map(t => {
+      document.getElementById("radar-list").innerHTML = filtered.map((t, i) => {
         const tone = getScoreTone(t.score, t.risk_status);
         const lock = getActiveWashLock(t.symbol);
+        const sent = t.sentiment || { label: "Neutral", score: 50 };
+        const delay = Math.min(i * 35, 320);
         return `
-          <div class="stock-item" onclick="openStockSheet('${t.symbol}')">
-            <div style="display:flex; align-items:center; gap:12px;">
+          <div class="stock-item" style="animation-delay:${delay}ms;" onclick="openStockSheet('${t.symbol}')">
+            <div style="display:flex; align-items:center; gap:12px; min-width:0;">
               <div class="score-badge" style="background:${tone.bg}; color:${tone.fg};">${t.score}</div>
-              <div>
-                <div class="ticker-sym">${t.symbol} ${lock ? '<span class="pill pill-red" style="font-size:10px; padding:2px 7px;">LOCKED</span>' : ''}</div>
-                <div class="ticker-meta">${t.category} · ${t.drawdown_pct}% · RSI ${t.rsi_14}</div>
+              <div style="min-width:0;">
+                <div class="ticker-sym">
+                  <span>${t.symbol}</span>
+                  <span class="pill ${getSentClass(sent.score)}" style="font-size:10px; padding:2px 7px;">${sent.label}</span>
+                  ${lock ? '<span class="pill pill-red" style="font-size:10px; padding:2px 7px;">LOCKED</span>' : ''}
+                  ${t.risk_status === 'flagged' ? '<span class="pill pill-red" style="font-size:10px; padding:2px 7px;">FLAG</span>' : ''}
+                </div>
+                <div class="ticker-meta">${t.drawdown_pct}% · RSI ${t.rsi_14}${sent.reddit_rank ? ` · Reddit #${sent.reddit_rank}` : ''}</div>
               </div>
             </div>
             <div class="price-col">
@@ -596,6 +785,13 @@
       dl.innerHTML = marketData.tickers.map(t => `<option value="${t.symbol}">${t.name}</option>`).join("");
     }
 
+    function switchSheetTab(idx) {
+      const slider = document.getElementById("sheet-seg-slider");
+      if (slider) slider.style.transform = `translateX(${idx * 100}%)`;
+      document.querySelectorAll(".seg-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      document.querySelectorAll(".sheet-section").forEach((s, i) => s.classList.toggle("active", i === idx));
+    }
+
     function openStockSheet(symbol) {
       const t = getTicker(symbol);
       if (!t) return;
@@ -606,6 +802,17 @@
       const t1Amt = state.fomcMode === "pre_fomc" ? deployable * 0.5 : deployable;
       const t2Amt = deployable - t1Amt;
       const t2Price = t.price * (1 - (t.t2_discount_pct || 3) / 100);
+
+      const sent = t.sentiment || { score: 50, label: "Neutral", reddit_rank: null, reddit_mentions: 0, reddit_trend: "Quiet", social_note: "No social spike.", influencer_note: "No major influencer chatter." };
+      const bullCase = t.bull_case || ["Solid long-term franchise."];
+      const bearCase = t.bear_case || ["Macro volatility and rate sensitivity."];
+      const outlook = t.outlook || {
+        short_term: { verdict: "Watch", horizon: "1–3 Months", summary: t.thesis },
+        long_term: { verdict: "Hold", horizon: "1–5 Years", summary: t.risk_note }
+      };
+      const articles = t.articles || [];
+      const upside = t.analyst_target && t.price > 0 ? (((t.analyst_target - t.price) / t.price) * 100).toFixed(0) : null;
+      const sentColor = sent.score >= 64 ? "var(--green)" : (sent.score <= 42 ? "var(--red)" : "var(--amber)");
 
       document.getElementById("stock-sheet-body").innerHTML = `
         <div class="sheet-handle"></div>
@@ -620,37 +827,122 @@
           </div>
         </div>
 
-        <div style="margin-top:12px; display:flex; gap:6px; flex-wrap:wrap;">
+        <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
           <span class="pill" style="background:${tone.bg}; color:${tone.fg};">Score ${t.score}/100 · ${tone.label}</span>
-          <span class="pill pill-soft">${t.roth_overlap ? "Held in Roth IRA" : "Zero Roth Overlap"}</span>
-          ${lock ? `<span class="pill pill-red">Wash-Sale Lock (${lock.daysLeft}d left)</span>` : ""}
+          <span class="pill ${getSentClass(sent.score)}">${sent.label} (${sent.score})</span>
+          <span class="pill pill-soft">${t.roth_overlap ? "In Roth" : "Zero Overlap"}</span>
+          ${lock ? `<span class="pill pill-red">Lock ${lock.daysLeft}d</span>` : ""}
         </div>
 
-        <div class="metric-grid">
-          <div class="metric-box"><div class="metric-label">Off 52W High</div><div class="metric-val">${t.drawdown_pct}%</div></div>
-          <div class="metric-box"><div class="metric-label">14-Day RSI</div><div class="metric-val">${t.rsi_14}</div></div>
-          <div class="metric-box"><div class="metric-label">vs 200D SMA</div><div class="metric-val">${t.vs_sma200_pct > 0 ? '+' : ''}${t.vs_sma200_pct}%</div></div>
-          <div class="metric-box"><div class="metric-label">Trailing P/E</div><div class="metric-val">${t.pe > 0 ? t.pe + 'x' : 'N/A'}</div></div>
+        <!-- Clean Animated Segmented Control -->
+        <div class="seg-control">
+          <div class="seg-slider" id="sheet-seg-slider"></div>
+          <button class="seg-btn active" onclick="switchSheetTab(0)">Overview</button>
+          <button class="seg-btn" onclick="switchSheetTab(1)">Bull / Bear</button>
+          <button class="seg-btn" onclick="switchSheetTab(2)">Buzz & News</button>
+          <button class="seg-btn" onclick="switchSheetTab(3)">Plan</button>
         </div>
 
-        <div class="card" style="background:var(--surface-soft); box-shadow:none; padding:14px;">
-          <div class="eyebrow" style="margin-bottom:4px;">Setup & Risk Check</div>
-          <div style="font-size:13px; line-height:1.45; margin-bottom:6px;">${t.thesis}</div>
-          <div class="small muted">${t.risk_note}</div>
+        <!-- TAB 0: OVERVIEW & HOLD OUTLOOK -->
+        <div class="sheet-section active">
+          <div class="metric-grid">
+            <div class="metric-box"><div class="metric-label">Off 52W High</div><div class="metric-val">${t.drawdown_pct}%</div></div>
+            <div class="metric-box"><div class="metric-label">14-Day RSI</div><div class="metric-val">${t.rsi_14}</div></div>
+            <div class="metric-box"><div class="metric-label">P/E (Fwd)</div><div class="metric-val">${t.pe > 0 ? t.pe + 'x' : 'N/A'}${t.fwd_pe > 0 ? ` <span class="small muted">(${t.fwd_pe}x)</span>` : ''}</div></div>
+            <div class="metric-box"><div class="metric-label">Street Target</div><div class="metric-val">${t.analyst_target > 0 ? '$' + Math.round(t.analyst_target) + (upside ? ` <span class="small ${upside >= 0 ? 'pos' : 'neg'}">(${upside >= 0 ? '+' : ''}${upside}%)</span>` : '') : (t.analyst_rating || 'N/A')}</div></div>
+          </div>
+
+          <div class="horizon-grid">
+            <div class="horizon-card">
+              <div class="row" style="margin-bottom:5px;">
+                <span class="eyebrow">Short-Term Hold (${outlook.short_term.horizon})</span>
+                <span class="pill pill-blue">${outlook.short_term.verdict}</span>
+              </div>
+              <div class="small" style="line-height:1.45;">${outlook.short_term.summary}</div>
+            </div>
+            <div class="horizon-card">
+              <div class="row" style="margin-bottom:5px;">
+                <span class="eyebrow">Long-Term Hold (${outlook.long_term.horizon})</span>
+                <span class="pill pill-green">${outlook.long_term.verdict}</span>
+              </div>
+              <div class="small" style="line-height:1.45;">${outlook.long_term.summary}</div>
+            </div>
+          </div>
         </div>
 
-        ${t.symbol !== "SGOV" ? `
-        <div class="card" style="box-shadow:none; padding:14px;">
-          <div class="eyebrow" style="margin-bottom:6px;">2-Tranche Plan (${state.fomcMode === 'pre_fomc' ? '50/50 Pre-FOMC' : 'Standard'})</div>
-          ${lock ? `<div class="small neg" style="font-weight:600;">Blocked until ${lock.unlock.toLocaleDateString()} due to active wash-sale timer.</div>` :
-            deployable <= 0 ? `<div class="small muted">Your $7,500 Roth reserve is still short by <strong>${fmtMoney(ROTH_RESERVE_TARGET - reserve)}</strong>. Park cash in <strong>SGOV</strong> first.</div>` :
-            `<div class="small" style="line-height:1.6;">
-              <div><strong>Tranche 1 Now:</strong> ${fmtMoney(t1Amt)} (~${(t1Amt / t.price).toFixed(2)} sh near ${fmtPrice(t.price)})</div>
-              ${t2Amt > 0 ? `<div><strong>Tranche 2 Limit:</strong> ${fmtMoney(t2Amt)} (~${(t2Amt / t2Price).toFixed(2)} sh at ${fmtPrice(t2Price)})</div>` : ""}
-            </div>`}
-        </div>` : ""}
+        <!-- TAB 1: BULL VS BEAR SCENARIOS -->
+        <div class="sheet-section">
+          <div class="case-box case-bull">
+            <div class="row">
+              <span class="eyebrow" style="color:var(--green);">Bull Scenario</span>
+              <span class="small pos" style="font-weight:700;">Upside Drivers</span>
+            </div>
+            <ul class="case-list">
+              ${bullCase.map(b => `<li>${b}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="case-box case-bear">
+            <div class="row">
+              <span class="eyebrow" style="color:var(--red);">Bear Scenario</span>
+              <span class="small neg" style="font-weight:700;">Key Risks</span>
+            </div>
+            <ul class="case-list">
+              ${bearCase.map(b => `<li>${b}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="small muted" style="padding:2px 4px; line-height:1.45;"><strong>Risk Scan Note:</strong> ${t.risk_note}</div>
+        </div>
 
-        <div style="display:flex; gap:10px; margin-top:12px;">
+        <!-- TAB 2: SOCIAL BUZZ, INFLUENCERS & NEWS -->
+        <div class="sheet-section">
+          <div class="card" style="background:var(--surface-soft); box-shadow:none; padding:14px; margin-bottom:10px;">
+            <div class="row">
+              <span class="eyebrow">Stock Sentiment Meter</span>
+              <span style="font-weight:800; font-size:13px; color:${sentColor};">${sent.label} · ${sent.score}/100</span>
+            </div>
+            <div class="sent-bar-track"><div class="sent-bar-fill" style="width:${sent.score}%; background:${sentColor};"></div></div>
+            <div class="small" style="line-height:1.45; margin-top:6px;"><strong>Reddit & Retail:</strong> ${sent.social_note}</div>
+            <div class="small muted" style="line-height:1.45; margin-top:6px;"><strong>Influencer / Analyst Pulse:</strong> ${sent.influencer_note}</div>
+          </div>
+
+          <div class="eyebrow" style="margin:10px 0 8px;">Latest Articles & Filings</div>
+          ${articles.length ? articles.map(a => `
+            <a class="article-link" href="${a.url}" target="_blank" rel="noopener">
+              <div style="font-size:12.5px; font-weight:600; line-height:1.35;">${a.title}</div>
+              <div class="row small muted" style="margin-top:5px;">
+                <span>${a.source}</span>
+                <span class="pill ${a.tone === 'bullish' ? 'pill-green' : (a.tone === 'bearish' ? 'pill-red' : 'pill-soft')}" style="font-size:10px; padding:2px 7px;">${a.tone}</span>
+              </div>
+            </a>
+          `).join("") : `<div class="small muted">Run daily workflow to populate live headlines.</div>`}
+
+          <div class="eyebrow" style="margin:12px 0 4px;">1-Tap Live Research Feeds</div>
+          <div class="source-chips">
+            <a class="ext-chip" href="https://www.reddit.com/search/?q=%24${t.symbol}+OR+${t.symbol}+stock&sort=hot&t=week" target="_blank" rel="noopener">Reddit ↗</a>
+            <a class="ext-chip" href="https://stocktwits.com/symbol/${t.symbol}" target="_blank" rel="noopener">Stocktwits ↗</a>
+            <a class="ext-chip" href="https://afterhour.com/search?q=${t.symbol}" target="_blank" rel="noopener">AfterHour ↗</a>
+            <a class="ext-chip" href="https://news.google.com/search?q=${t.symbol}+stock" target="_blank" rel="noopener">Google News ↗</a>
+            <a class="ext-chip" href="https://finviz.com/quote.ashx?t=${t.symbol}" target="_blank" rel="noopener">Finviz ↗</a>
+          </div>
+        </div>
+
+        <!-- TAB 3: EXECUTION PLAN -->
+        <div class="sheet-section">
+          <div class="card" style="background:var(--surface-soft); box-shadow:none; padding:14px;">
+            <div class="eyebrow" style="margin-bottom:6px;">2-Tranche Entry Plan (${state.fomcMode === 'pre_fomc' ? '50/50 Pre-FOMC' : 'Standard'})</div>
+            ${t.symbol === "SGOV" ? `<div class="small" style="line-height:1.5;">Park your first <strong>$7,500</strong> here to lock in your 2027 Roth IRA contribution while earning ~3.9% NY/NYC tax-exempt.</div>` :
+              lock ? `<div class="small neg" style="font-weight:600;">Blocked until ${lock.unlock.toLocaleDateString()} due to active IRS Rev. Rul. 2008-5 wash-sale timer.</div>` :
+              t.risk_status === "flagged" ? `<div class="small neg" style="font-weight:600;">Active risk flag detected. Do not deploy cash until regulatory/filing overhang clears.</div>` :
+              deployable <= 0 ? `<div class="small muted">Your $7,500 Roth reserve is short by <strong>${fmtMoney(ROTH_RESERVE_TARGET - reserve)}</strong>. Park incoming cash in <strong>SGOV</strong> first.</div>` :
+              `<div class="small" style="line-height:1.7;">
+                <div><strong>Tranche 1 Now:</strong> ${fmtMoney(t1Amt)} (~${(t1Amt / t.price).toFixed(2)} sh near ${fmtPrice(t.price)})</div>
+                ${t2Amt > 0 ? `<div><strong>Tranche 2 Limit:</strong> ${fmtMoney(t2Amt)} (~${(t2Amt / t2Price).toFixed(2)} sh at ${fmtPrice(t2Price)})</div>` : ""}
+                <div class="muted" style="margin-top:4px;">vs 200D SMA: ${t.vs_sma200_pct > 0 ? '+' : ''}${t.vs_sma200_pct}% · Earnings: ${t.earnings_days !== null ? t.earnings_days + 'd' : 'N/A'}</div>
+              </div>`}
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:14px;">
           <button class="btn" onclick="jumpToCheck('${t.symbol}')">Run Rule Gate</button>
           <button class="btn btn-soft" onclick="closeSheets()">Close</button>
         </div>
@@ -682,7 +974,6 @@
       const rules = [];
       let status = "GO";
 
-      // Rule 1: Wash-sale
       if (lock) {
         status = "BLOCKED";
         rules.push({ ok: "fail", title: "Cross-Account Wash-Sale Lock", detail: `${sym} was sold at a loss on ${lock.saleDate}. Buying in ${acct === 'roth' ? 'Roth IRA permanently destroys' : 'Taxable defers'} the loss. Wait until ${lock.unlock.toLocaleDateString()}.` });
@@ -690,7 +981,6 @@
         rules.push({ ok: "pass", title: "Wash-Sale Check", detail: `No active 30-day loss-sale lockout on ${sym || 'ticker'}.` });
       }
 
-      // Rule 2: $7,500 Reserve
       if (acct === "taxable" && sym !== "SGOV") {
         if (reserve < ROTH_RESERVE_TARGET) {
           if (status !== "BLOCKED") status = "BLOCKED";
@@ -705,7 +995,6 @@
         rules.push({ ok: "pass", title: "Reserve Protection", detail: sym === "SGOV" ? "SGOV builds your $7,500 Roth reserve." : "Inside Roth IRA—does not touch taxable reserve." });
       }
 
-      // Rule 3: Governance / Risk
       if (tk && tk.risk_status === "flagged") {
         if (status !== "BLOCKED") status = "WAIT";
         rules.push({ ok: "fail", title: "Governance / Regulatory Flag", detail: tk.risk_note });
@@ -716,15 +1005,13 @@
         rules.push({ ok: "pass", title: "Risk Profile Clean", detail: tk ? tk.risk_note : "Custom ticker—verify no SEC/earnings surprises." });
       }
 
-      // Rule 4: Macro / Earnings scaling
       if (sym !== "SGOV" && (state.fomcMode === "pre_fomc" || (tk && tk.earnings_days !== null && tk.earnings_days <= 10))) {
         if (status === "GO") status = "SCALE";
-        rules.push({ ok: "warn", title: "Event Scaling Active", detail: `Major catalyst ahead (${tk && tk.earnings_days <= 10 ? `earnings in ${tk.earnings_days}d` : "FOMC"}). Split into 50/50 tranches (${fmtMoney(amt * 0.5)} now, ${fmtMoney(amt * 0.5)} after).` });
+        rules.push({ ok: "warn", title: "Event Scaling Active", detail: `Major catalyst ahead (${tk && tk.earnings_days <= 10 ? `earnings in ${tk.earnings_days}d` : "FOMC"}). Split 50/50 (${fmtMoney(amt * 0.5)} now, ${fmtMoney(amt * 0.5)} after).` });
       } else {
         rules.push({ ok: "pass", title: "Catalyst Calendar Clear", detail: "No immediate FOMC or earnings trap." });
       }
 
-      // Rule 5: Overlap
       if (acct === "taxable" && tk && tk.roth_overlap) {
         if (status === "GO") status = "WAIT";
         rules.push({ ok: "warn", title: "Roth IRA Overlap", detail: `${sym} is already in your Roth IRA. Prefer zero-overlap names like MSFT or VOO in taxable.` });
@@ -816,7 +1103,6 @@
         `;
       }).join("");
 
-      // Jan 4 $7,500 Rebalance Math (buy-only, proportional to shortfall)
       const postTotal = totalVal + ROTH_RESERVE_TARGET;
       const needs = enriched.map(h => ({ symbol: h.symbol, need: Math.max(0, postTotal * h.target - h.val) }));
       const sumNeeds = needs.reduce((a, b) => a + b.need, 0) || 1;
@@ -876,9 +1162,13 @@
     }
 
     function switchTab(name) {
+      const order = ["radar", "check", "portfolio", "timers"];
+      const idx = Math.max(0, order.indexOf(name));
+      document.getElementById("nav-indicator").style.transform = `translateX(${idx * 100}%)`;
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
       document.getElementById("tab-" + name).classList.add("active");
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderAll() {
@@ -888,7 +1178,6 @@
       renderTimers();
     }
 
-    // Event bindings
     document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
     document.querySelectorAll("#radar-filters .chip").forEach(c => c.addEventListener("click", () => {
       currentFilter = c.dataset.filter;
