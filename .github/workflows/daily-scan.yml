@@ -4,11 +4,8 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
-  schedule:
-    - cron: "45 14 * * 1-5"
-    - cron: "0 18 * * 1-5"
-    - cron: "15 21 * * 1-5"
-
+ schedule:
+    - cron: "17,47 14-21 * * 1-5"
 permissions:
   contents: write
   pages: write
