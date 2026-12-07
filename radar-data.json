@@ -1,56 +1,51 @@
 {
-  "updated_at": "2026-12-04T23:30:00Z",
-  "source": "AlphaGate v2 Intelligence Snapshot (Dec 4, 2026 Close)",
+  "updated_at": "2026-12-07T20:30:00Z",
+  "scanned_universe_count": 108,
+  "source": "AlphaGate v3 Snapshot (Dec 7, 2026 Market Session)",
   "macro": {
     "regime": "pre_fomc",
     "mood": "Risk-Off",
-    "mood_score": 32,
+    "mood_score": 30,
     "next_event": "FOMC Rate Decision (Dec 8\u20139)",
     "indices": [
       {
         "symbol": "S&P 500",
-        "value": "6,920",
-        "change_pct": -1.15
+        "value": "7,219",
+        "change_pct": -1.06
       },
       {
         "symbol": "Nasdaq",
-        "value": "22,380",
-        "change_pct": -1.95
+        "value": "23,804",
+        "change_pct": -1.59
       },
       {
         "symbol": "VIX",
-        "value": "23.4",
-        "change_pct": 8.2
+        "value": "24.1",
+        "change_pct": 6.4
       },
       {
         "symbol": "10Y Yield",
-        "value": "5.01%",
-        "change_pct": -1.5
+        "value": "5.02%",
+        "change_pct": 0.2
       }
     ],
     "notes": [
-      "Markets price a 100% chance of a +25 bps Fed hike at the Dec 8\u20139 FOMC meeting under Chair Kevin Warsh, plus two more hikes in 2027.",
-      "Weak November U.S. nonfarm payrolls dragged the 10-year Treasury yield off 5.11% highs to ~5.01%, while sparking growth-scare selling in equities.",
-      "AI & semiconductors led Friday's selloff after Nvidia missed its SEC 10-Q filing deadline due to internal financial reporting control weaknesses."
+      "Tesla (TSLA) plunged ~11% Monday after SEC filings confirmed SpaceX merger talks collapsed over valuation.",
+      "Nvidia (NVDA) dropped another ~6% as investors digest its missed SEC 10-Q deadline and internal financial control weaknesses.",
+      "Nasdaq slipped ~1.6% ahead of the Dec 8\u20139 FOMC meeting, where markets expect a +25 bps Fed hike."
     ],
     "headlines": [
       {
-        "title": "Stocks End Sharply Lower on Tech Worries and Weak US Payrolls",
-        "source": "Barchart / Nasdaq",
+        "title": "Nasdaq Slides as Nvidia's Troubles Deepen and Tesla Plunges 10% on SpaceX Merger Fallout",
+        "source": "Motley Fool / Nasdaq",
         "tone": "bearish",
-        "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"
+        "url": "https://www.nasdaq.com/articles/stock-market-today-dec-7-nasdaq-slides-nvidias-troubles-deepen-and-tesla-plunges-10-spacex"
       },
       {
-        "title": "Nvidia misses SEC deadline for quarterly 10-Q report amid internal controls review",
-        "source": "Associated Press",
+        "title": "Tesla and SpaceX: Merger Talks End as Companies Unable to Agree on Valuation",
+        "source": "Morningstar",
         "tone": "bearish",
-        "url": "https://www.10tv.com/article/syndication/associatedpress/nvidia-misses-an-sec-deadline-for-filing-a-quarterly-report-as-it-investigates-affairs-of-ceo-jensen-huang/616-f909a5da-4253-428d-94b8-8249bb45ab53"
-      },
-      {
-        "title": "Bond traders price Dec 9 Fed rate hike and debate 2027 path",
-        "source": "MarketWatch",
-        "tone": "neutral",
-        "url": "https://www.morningstar.com/news/marketwatch/2026113055/bond-traders-are-betting-on-more-fed-rate-hikes-beyond-december"
+        "url": "https://global.morningstar.com/en-nd/stocks/tesla-spacex-merger-talks-end-companies-unable-agree-valuation"
       }
     ]
   },
@@ -60,66 +55,60 @@
       "name": "Microsoft",
       "sector": "Mega-Cap Tech",
       "category": "Taxable Core",
-      "price": 448.24,
-      "change_pct": -4.04,
+      "price": 452.74,
+      "change_pct": 0.61,
       "high_52w": 559.15,
-      "drawdown_pct": -19.8,
-      "rsi_14": 27.5,
-      "vs_sma200_pct": -2.0,
-      "pe": 23.5,
-      "fwd_pe": 21.8,
-      "analyst_target": 565.0,
+      "drawdown_pct": -19.0,
+      "rsi_14": 30.2,
+      "vs_sma200_pct": -1.1,
+      "pe": 23.7,
+      "fwd_pe": 21.9,
+      "analyst_target": 636.0,
       "analyst_rating": "Strong Buy",
       "score": 89,
       "risk_status": "clean",
-      "risk_note": "Clean governance. Selloff driven by AI CapEx/FCF sentiment & a sell downgrade, not legal/accounting issues.",
+      "risk_note": "Clean governance. Stabilizing after worst week since 2020; zero legal/accounting overhang.",
       "roth_overlap": false,
-      "earnings_days": 52,
+      "earnings_days": 49,
       "t2_discount_pct": 3.0,
-      "thesis": "Deeply oversold (~20% off high, RSI 28) at 200D support with zero Roth overlap and top hyperscaler quality.",
+      "is_big_dump": false,
+      "thesis": "-19.0% off high \u00b7 RSI 30 \u00b7 ~23.7x P/E \u00b7 zero Roth overlap.",
       "sentiment": {
-        "score": 66,
-        "label": "Constructive",
+        "score": 69,
+        "label": "Bullish",
         "reddit_rank": 6,
-        "reddit_mentions": 148,
-        "reddit_trend": "+42% 24h",
-        "social_note": "r/stocks & r/investing view sub-$450 as a rare blue-chip discount; WSB debates AI CapEx payback.",
-        "influencer_note": "Michael Burry flagged $364B data-center lease commitments yet still ranked MSFT #2 of 60 stocks (#1 hyperscaler); AfterHour swing traders watching $440\u2013$450 bounce zone."
+        "reddit_mentions": 154,
+        "reddit_trend": "+28% 24h",
+        "social_note": "r/stocks & r/investing buying sub-$455 discount; consensus target $636 (+40%).",
+        "influencer_note": "Analysts highlight 67.7% gross margins and 55 Buy/Strong Buy ratings vs. 3 Holds."
       },
       "bull_case": [
-        "Trading ~20% off its $559 peak at ~23.5x P/E with 67%+ gross margins and entrenched enterprise cloud lock-in.",
-        "Wall Street consensus targets ~$565 (+26% upside) with zero regulatory/accounting overhang compared to chip peers.",
-        "If AI CapEx slows or stabilizes, free cash flow snaps back sharply above $70B+."
+        "~19% off $559 high with 67.7% gross margins and clean balance sheet.",
+        "Wall Street consensus target ($636) implies ~40% upside.",
+        "Zero overlap with your Roth IRA (AMZN/GOOGL/AVGO/HOOD)."
       ],
       "bear_case": [
-        "Aseity Research Sell downgrade highlighted a 27% Q1 FY27 FCF drop ($18.6B) from short-lived GPU depreciation.",
-        "Heavy uncommenced data-center lease obligations and rising rival AI workspace tools (Claude Sheets, Amazon AI apps).",
-        "Dec 9 Fed rate hike and 5%+ 10Y Treasury yields compress mega-cap multiples in the near term."
+        "Heavy AI CapEx pressured Q1 FY27 free cash flow.",
+        "Dec 8\u20139 FOMC rate hike could test $435\u2013$445 support again."
       ],
       "outlook": {
         "short_term": {
           "verdict": "Scale 50/50",
           "horizon": "1\u20133 Months",
-          "summary": "Deeply oversold (RSI ~28) near 200D SMA. Best played in two tranches\u2014half now (if $7.5k Roth reserve is covered) and half after the Dec 9 FOMC dust settles."
+          "summary": "Deeply oversold near 200D SMA. Split excess taxable cash (above $7.5k Roth reserve) 50% now and 50% post-FOMC."
         },
         "long_term": {
           "verdict": "High-Conviction Core",
           "horizon": "1\u20135 Years",
-          "summary": "Premier taxable anchor with zero overlap against your Roth IRA. Enterprise AI monetization and balance-sheet fortress make 20% drawdowns historically rewarding."
+          "summary": "Top taxable core anchor with entrenched enterprise AI monetization."
         }
       },
       "articles": [
         {
-          "title": "Microsoft slides 4% as analysts debate AI CapEx vs. free cash flow",
-          "source": "Nasdaq / Motley Fool",
-          "tone": "bearish",
-          "url": "https://www.fool.com/investing/2026/11/04/alphabet-amazon-and-microsoft-all-surged-today-you-can-thank-the-big-blue-wave/"
-        },
-        {
-          "title": "Hyperscaler valuation reset: MSFT near 200-day support ahead of FOMC",
-          "source": "Google News",
-          "tone": "neutral",
-          "url": "https://news.google.com/search?q=MSFT+stock"
+          "title": "Microsoft Stock Just Had Its Worst Week Since 2020 While the Market Barely Moved",
+          "source": "Motley Fool",
+          "tone": "bullish",
+          "url": "https://www.fool.com/investing/2026/12/07/microsoft-stock-just-had-its-worst-week-since-2020-while-the-market-barely-moved-history-says-what-usually-comes-next/"
         }
       ]
     },
@@ -128,252 +117,190 @@
       "name": "Alphabet",
       "sector": "Mega-Cap Tech",
       "category": "Roth Core",
-      "price": 285.33,
-      "change_pct": -2.19,
+      "price": 289.43,
+      "change_pct": 1.45,
       "high_52w": 408.61,
-      "drawdown_pct": -30.2,
-      "rsi_14": 35.2,
-      "vs_sma200_pct": -4.8,
-      "pe": 15.2,
-      "fwd_pe": 14.5,
-      "analyst_target": 368.0,
+      "drawdown_pct": -29.2,
+      "rsi_14": 37.4,
+      "vs_sma200_pct": -3.5,
+      "pe": 26.7,
+      "fwd_pe": 19.8,
+      "analyst_target": 394.4,
       "analyst_rating": "Strong Buy",
       "score": 83,
       "risk_status": "clean",
-      "risk_note": "Clean governance; ~15.2x P/E prices in heavy $200B CapEx and SpaceX mark-to-market dip.",
+      "risk_note": "Clean governance; TD Cowen reiterated $460 target (+60% upside).",
       "roth_overlap": true,
-      "earnings_days": 60,
+      "earnings_days": 57,
       "t2_discount_pct": 3.0,
-      "thesis": "Cheapest mega-cap tech leader at ~15.2x P/E (-30% off high); prioritize inside Jan 4 Roth rebalance.",
+      "is_big_dump": false,
+      "thesis": "-29.2% off high \u00b7 RSI 37 \u00b7 Roth core anchor.",
       "sentiment": {
-        "score": 71,
+        "score": 73,
         "label": "Bullish",
         "reddit_rank": 9,
-        "reddit_mentions": 112,
-        "reddit_trend": "+18% 24h",
-        "social_note": "r/ValueInvesting & r/stocks heavily bullish on ~15x P/E; retail sees SpaceX stake headline (-$6B) as noise.",
-        "influencer_note": "88% Wall Street Buy rating; value creators call GOOGL the cleanest risk-reward among Big Tech."
+        "reddit_mentions": 118,
+        "reddit_trend": "+16% 24h",
+        "social_note": "Strong dip-buying chatter after 16% 3-month slide; ex-dividend Dec 7.",
+        "influencer_note": "TD Cowen issued a $460 target; consensus $394 (+36% upside)."
       },
       "bull_case": [
-        "Compressed ~15.2x P/E (near historic trough) with 60%+ gross margins across Search, YouTube, and Cloud.",
-        "Custom TPU silicon reduces Nvidia dependence and lowers long-run AI inference costs.",
-        "Analysts remain 88% Buy with ~29% implied upside once 2026 peak CapEx moderates."
+        "~29% off 52W peak with $394 consensus target (+36% upside).",
+        "Custom TPUs and Cloud scale protect long-run AI margins.",
+        "Already sheltered tax-free inside your Roth IRA."
       ],
       "bear_case": [
-        "~$200B 2026 CapEx budget temporarily pushed free cash flow negative (-$9B).",
-        "Paper markdown of ~$6B on its SpaceX stake since September weighed on Friday sentiment.",
-        "Already represents ~30% of your Roth IRA target\u2014avoid doubling up in taxable."
+        "Heavy $200B CapEx cycle temporarily weighs on FCF.",
+        "Already 30% Roth target\u2014save buys for Jan 4 Roth rebalance."
       ],
       "outlook": {
         "short_term": {
           "verdict": "Hold / Wait Jan 4",
           "horizon": "1\u20133 Months",
-          "summary": "Choppy while 10Y yields sit near 5% and SpaceX/CapEx headlines circulate. Hold your Roth shares and let your Jan 4 contribution top it off if underweight."
+          "summary": "Stabilizing near $289; wait for Jan 4 Roth cash to top off if underweight."
         },
         "long_term": {
           "verdict": "High-Conviction Core",
           "horizon": "1\u20135 Years",
-          "summary": "At ~15x earnings, Alphabet offers the widest margin of safety in mega-cap AI. Compounding Search + Cloud + Waymo justifies keeping it at a 30% Roth weight."
+          "summary": "Deep value relative to mega-cap peers with dominant Search/YouTube/Cloud cash engine."
         }
       },
       "articles": [
         {
-          "title": "Alphabet trades near 15x earnings as SpaceX stake dips $6B since September",
-          "source": "Nasdaq / Robinhood",
-          "tone": "neutral",
-          "url": "https://news.google.com/search?q=GOOGL+stock"
-        },
-        {
-          "title": "Big Three cloud CapEx cycle: Why Alphabet free cash flow could rebound",
-          "source": "Motley Fool",
+          "title": "Alphabet Plummeted 16% in 3 Months But This Wall Street Team Sees 60% Gains",
+          "source": "24/7 Wall St.",
           "tone": "bullish",
-          "url": "https://www.fool.com/investing/2026/11/04/alphabet-amazon-and-microsoft-all-surged-today-you-can-thank-the-big-blue-wave/"
+          "url": "https://247wallst.com/investing/2026/12/07/alphabet-plummeted-16-in-3-months-but-this-respected-wall-street-team-sees-60-gains-over-the-next-12/"
         }
       ]
     },
     {
-      "symbol": "TSM",
-      "name": "Taiwan Semiconductor",
-      "sector": "Semiconductors",
+      "symbol": "TSLA",
+      "name": "Tesla Inc.",
+      "sector": "EV & AI",
       "category": "High-Beta Swing",
-      "price": 318.6,
-      "change_pct": -2.95,
-      "high_52w": 487.47,
-      "drawdown_pct": -34.6,
-      "rsi_14": 31.8,
-      "vs_sma200_pct": -6.1,
-      "pe": 21.4,
-      "fwd_pe": 18.2,
+      "price": 363.49,
+      "change_pct": -11.48,
+      "high_52w": 475.0,
+      "drawdown_pct": -23.5,
+      "rsi_14": 33.8,
+      "vs_sma200_pct": -2.4,
+      "pe": 395.0,
+      "fwd_pe": 140.0,
       "analyst_target": 410.0,
-      "analyst_rating": "Strong Buy",
-      "score": 82,
-      "risk_status": "clean",
-      "risk_note": "Clean accounting; dragged down by NVDA 10-Q contagion rather than TSM-specific issues.",
-      "roth_overlap": false,
-      "earnings_days": 41,
-      "t2_discount_pct": 4.0,
-      "thesis": "Monopoly foundry for NVDA, AVGO, Apple & AMD\u2014sold off 35% on Nvidia contagion without governance baggage.",
-      "sentiment": {
-        "score": 68,
-        "label": "Constructive",
-        "reddit_rank": 14,
-        "reddit_mentions": 74,
-        "reddit_trend": "+29% 24h",
-        "social_note": "r/stocks prefers TSM as the 'picks-and-shovels' swap for traders rotating out of NVDA headline risk.",
-        "influencer_note": "Semiconductor analysts emphasize TSM wins regardless of whether GPUs or custom ASICs take share."
-      },
-      "bull_case": [
-        "Unrivaled 2nm/3nm foundry moat\u2014captures revenue from Nvidia, Broadcom, AMD, Apple, and custom hyperscaler chips.",
-        "Clean financial controls compared to NVDA's delayed 10-Q, yet trading at a steep ~35% discount from highs.",
-        "Strong pricing power on advanced CoWoS AI packaging keeps margins elevated."
-      ],
-      "bear_case": [
-        "Correlated with NVDA/semi ETFs; further NVDA headline shocks can drag TSM lower short term.",
-        "Persistent Taiwan geopolitical and U.S. tariff overhang caps multiple expansion.",
-        "You already hold 25% AVGO in your Roth\u2014keep any taxable semi swing strictly sized."
-      ],
-      "outlook": {
-        "short_term": {
-          "verdict": "Watch / Post-FOMC",
-          "horizon": "1\u20133 Months",
-          "summary": "Oversold on sympathy selling from Nvidia. Let Friday's NVDA 10-Q shock and Dec 9 FOMC settle before stepping in."
-        },
-        "long_term": {
-          "verdict": "Strong Compounder",
-          "horizon": "1\u20135 Years",
-          "summary": "The indispensable toll booth of global AI silicon. Any geopolitics-free dip near 18x forward earnings is attractive for multi-year holders."
-        }
-      },
-      "articles": [
-        {
-          "title": "Semiconductor ETFs slide as Nvidia 10-Q delay hits AI chip complex",
-          "source": "Nasdaq",
-          "tone": "bearish",
-          "url": "https://www.nasdaq.com/articles/stock-market-midday-dec-4-nasdaq-plunges-nearly-2-nvidia-and-amd-lead-ai-sell"
-        }
-      ]
-    },
-    {
-      "symbol": "META",
-      "name": "Meta Platforms",
-      "sector": "Mega-Cap Tech",
-      "category": "Taxable Core",
-      "price": 568.4,
-      "change_pct": -1.45,
-      "high_52w": 779.6,
-      "drawdown_pct": -27.1,
-      "rsi_14": 34.1,
-      "vs_sma200_pct": -4.0,
-      "pe": 19.4,
-      "fwd_pe": 17.8,
-      "analyst_target": 715.0,
-      "analyst_rating": "Strong Buy",
-      "score": 80,
+      "analyst_rating": "Hold",
+      "score": 64,
       "risk_status": "caution",
-      "risk_note": "Heavy 2027 AI infrastructure CapEx borrowing outlook; ad monetization remains robust.",
+      "risk_note": "BREAKING Dec 7: SpaceX merger talks officially ended over valuation; erased ~14% merger premium.",
       "roth_overlap": false,
-      "earnings_days": 55,
-      "t2_discount_pct": 3.5,
-      "thesis": "Sub-20x earnings with 26% ad growth and zero Roth overlap; discounted on 2027 CapEx anxiety.",
+      "earnings_days": 48,
+      "t2_discount_pct": 5.0,
+      "is_big_dump": true,
+      "thesis": "-11.5% today \u00b7 SpaceX merger talks called off \u00b7 testing fair value.",
       "sentiment": {
-        "score": 62,
-        "label": "Mixed-Bullish",
-        "reddit_rank": 11,
-        "reddit_mentions": 91,
-        "reddit_trend": "+9% 24h",
-        "social_note": "r/stocks likes sub-20x valuation; bears worry Zuckerberg is repeating a heavy-spend cycle.",
-        "influencer_note": "Growth creators highlight AI-driven Reels ad conversion; Burry ranked META #21 of 60."
+        "score": 34,
+        "label": "Bearish",
+        "reddit_rank": 2,
+        "reddit_mentions": 520,
+        "reddit_trend": "+310% 24h",
+        "social_note": "#2 trending on Reddit/WSB. Retail shocked by SpaceX merger cancellation; dip-buyers eyeing $350 support.",
+        "influencer_note": "Morningstar notes TSLA trades >20% below standalone fair value; GuruFocus flags merger premium fully unwound."
       },
       "bull_case": [
-        "Under 20x trailing earnings despite 20%+ revenue growth across Instagram, Facebook, and WhatsApp.",
-        "AI recommendation engines directly boost ad impressions and pricing today (immediate ROI).",
-        "Zero overlap with your Roth IRA holdings."
+        "Today's ~$47 drop roughly erased the entire Oct\u2013Dec SpaceX merger premium\u2014refocusing on standalone EV/AI business.",
+        "Morningstar views standalone TSLA as >20% undervalued; expects ongoing AI joint-venture work with SpaceX.",
+        "Zero overlap with your Roth IRA if played as a small bounce swing."
       ],
       "bear_case": [
-        "Rising 2027 AI CapEx commitments could pressure free cash flow and buybacks.",
-        "Reality Labs continues burning billions quarterly with slow hardware payback.",
-        "Digital ad budgets are cyclical if weak U.S. payrolls signal an economic slowdown."
+        "Extremely rich earnings multiple (~395x trailing P/E) leaves little valuation floor in a 5% yield regime.",
+        "Special committees dissolved merger talks completely; next fundamental test is Q4 deliveries in early January.",
+        "Day-one -11% flushes frequently see follow-through selling on days 2\u20133."
       ],
       "outlook": {
         "short_term": {
-          "verdict": "Scale on Weakness",
+          "verdict": "Let Flush Settle",
           "horizon": "1\u20133 Months",
-          "summary": "Constructive base forming near $560\u2013$575, though macro ad sensitivity makes MSFT slightly cleaner first."
+          "summary": "Down ~11.5% today on headline repricing. Don't catch day-one panic ahead of tomorrow's FOMC; watch if $350 holds after Dec 9."
         },
         "long_term": {
-          "verdict": "Core Compounder",
+          "verdict": "High-Beta Satellite",
           "horizon": "1\u20135 Years",
-          "summary": "3.2B+ daily active users and open-source Llama AI leverage give Meta durable cash generation over 3\u20135 years."
+          "summary": "Standalone AI/robotics/energy optionality stays intact, but extreme P/E requires strict position sizing."
         }
       },
       "articles": [
         {
-          "title": "Meta Platforms hovers near 19x P/E as tech digests higher yields",
-          "source": "Google News",
-          "tone": "neutral",
-          "url": "https://news.google.com/search?q=META+stock"
+          "title": "Tesla and SpaceX: Merger Talks End as Companies Unable to Agree on Valuation",
+          "source": "Morningstar",
+          "tone": "bearish",
+          "url": "https://global.morningstar.com/en-nd/stocks/tesla-spacex-merger-talks-end-companies-unable-agree-valuation"
+        },
+        {
+          "title": "Tesla Stocks Fall 11.48% as SpaceX Merger Talks Collapse Over Valuation",
+          "source": "TradingView / GuruFocus",
+          "tone": "bearish",
+          "url": "https://www.tradingview.com/news/gurufocus:27ae0e6bb094b:0-tesla-stocks-fall-11-48-as-spacex-merger-talks-collapse-over-valuation/"
         }
       ]
     },
     {
-      "symbol": "VOO",
-      "name": "Vanguard S&P 500 ETF",
-      "sector": "Broad Index",
-      "category": "Diversifier",
-      "price": 634.8,
-      "change_pct": -1.14,
-      "high_52w": 681.4,
-      "drawdown_pct": -6.8,
-      "rsi_14": 41.5,
-      "vs_sma200_pct": 1.2,
-      "pe": 23.8,
-      "fwd_pe": 21.0,
-      "analyst_target": 0,
-      "analyst_rating": "Core Index",
-      "score": 77,
-      "risk_status": "clean",
-      "risk_note": "500-company index (0.03% fee). Only true equity diversifier against an 85% AI/tech Roth.",
+      "symbol": "ORCL",
+      "name": "Oracle Corp.",
+      "sector": "Enterprise Cloud",
+      "category": "Taxable Core",
+      "price": 97.52,
+      "change_pct": -9.44,
+      "high_52w": 212.0,
+      "drawdown_pct": -54.0,
+      "rsi_14": 26.8,
+      "vs_sma200_pct": -28.4,
+      "pe": 24.1,
+      "fwd_pe": 17.5,
+      "analyst_target": 148.0,
+      "analyst_rating": "Buy",
+      "score": 68,
+      "risk_status": "caution",
+      "risk_note": "Heavy -9.4% selloff today; down ~49% YTD amid cloud/AI CapEx debt worries.",
       "roth_overlap": false,
-      "earnings_days": null,
-      "t2_discount_pct": 2.0,
-      "thesis": "Low-cost S&P 500 ballast\u2014reduces single-stock and semiconductor tail risk in your taxable account.",
+      "earnings_days": 5,
+      "t2_discount_pct": 5.0,
+      "is_big_dump": true,
+      "thesis": "-9.4% today \u00b7 deep drawdown (-54% off high) \u00b7 earnings imminent.",
       "sentiment": {
-        "score": 64,
-        "label": "Steady",
-        "reddit_rank": 12,
-        "reddit_mentions": 88,
-        "reddit_trend": "+14% 24h",
-        "social_note": "r/Bogleheads & r/investing unanimously buying red days; healthcare & defensives cushioning tech drops.",
-        "influencer_note": "Standard benchmark recommendation during high-VIX rate-hike weeks."
+        "score": 36,
+        "label": "Bearish",
+        "reddit_rank": 11,
+        "reddit_mentions": 96,
+        "reddit_trend": "+88% 24h",
+        "social_note": "Heavy capitulation chatter on r/stocks; bears cite debt load vs. AI cloud backlog.",
+        "influencer_note": "Analysts cautious heading into imminent earnings print."
       },
       "bull_case": [
-        "84% of S&P 500 companies beat earnings estimates this quarter across broad sectors.",
-        "Automatically rotates out of losers and captures healthcare/industrial/financial strength when tech lags.",
-        "Eliminates single-company blowup risk (like accounting delays or CEO drama)."
+        "Massive enterprise database lock-in plus OCI cloud AI backlog.",
+        "Forward multiple compressed below 18x after ~50% drawdown."
       ],
       "bear_case": [
-        "Still ~30%+ weighted in mega-cap tech, so it dips during Nasdaq flushes.",
-        "Higher-for-longer 5% 10Y yields cap near-term S&P multiple expansion.",
-        "Slower upside on big rebound days than concentrated single stocks."
+        "Down -9.4% today in a steep downtrend (-28% below 200D SMA).",
+        "Binary earnings print right next to FOMC week."
       ],
       "outlook": {
         "short_term": {
-          "verdict": "Steady DCA",
+          "verdict": "Wait Past Earnings",
           "horizon": "1\u20133 Months",
-          "summary": "Calmest equity parking spot for taxable cash above your $7,500 Roth reserve if you want less volatility."
+          "summary": "Falling knife right ahead of earnings\u2014do not buy before numbers and FOMC clear."
         },
         "long_term": {
-          "verdict": "Forever Core",
-          "horizon": "1\u20135+ Years",
-          "summary": "Unbeatable long-term compounding foundation with 0.03% fees and zero governance headache."
+          "verdict": "Turnaround Watch",
+          "horizon": "1\u20135 Years",
+          "summary": "Needs proof of free-cash-flow stabilization before competing with MSFT for taxable capital."
         }
       },
       "articles": [
         {
-          "title": "84% of S&P 500 companies top Q3 estimates despite December macro pullback",
-          "source": "Barchart",
-          "tone": "bullish",
-          "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"
+          "title": "Oracle slides over 9% extending 2026 tech drawdown",
+          "source": "FinanceCharts",
+          "tone": "bearish",
+          "url": "https://www.financecharts.com/compare/MSFT,GOOGL,AMZN"
         }
       ]
     },
@@ -382,60 +309,59 @@
       "name": "Amazon",
       "sector": "Mega-Cap Tech",
       "category": "Roth Core",
-      "price": 254.55,
-      "change_pct": -1.64,
+      "price": 258.63,
+      "change_pct": 1.61,
       "high_52w": 287.2,
-      "drawdown_pct": -11.4,
-      "rsi_14": 46.4,
-      "vs_sma200_pct": 3.1,
-      "pe": 22.0,
-      "fwd_pe": 20.4,
-      "analyst_target": 305.0,
+      "drawdown_pct": -9.9,
+      "rsi_14": 49.5,
+      "vs_sma200_pct": 4.2,
+      "pe": 29.9,
+      "fwd_pe": 21.0,
+      "analyst_target": 308.0,
       "analyst_rating": "Strong Buy",
       "score": 73,
       "risk_status": "clean",
-      "risk_note": "Clean governance; $220B CapEx outlook & tariff headlines drive short-term chop.",
+      "risk_note": "Clean governance; outperforming mega-cap tech peers (+10% YTD).",
       "roth_overlap": true,
-      "earnings_days": 62,
+      "earnings_days": 59,
       "t2_discount_pct": 3.0,
-      "thesis": "Best-holding Roth anchor (~22x P/E, AWS + ads firing); hold in Roth without adding in taxable.",
+      "is_big_dump": false,
+      "thesis": "-9.9% off high \u00b7 RSI 50 \u00b7 strongest Roth anchor.",
       "sentiment": {
-        "score": 70,
+        "score": 72,
         "label": "Bullish",
         "reddit_rank": 8,
-        "reddit_mentions": 119,
-        "reddit_trend": "+11% 24h",
-        "social_note": "r/stocks praises relative strength vs. other tech; debates $220B CapEx drag.",
-        "influencer_note": "Analysts note state data-center moratorium proposals could actually entrench AWS's existing scale lead."
+        "reddit_mentions": 114,
+        "reddit_trend": "+12% 24h",
+        "social_note": "Praised on r/stocks for holding green while TSLA/NVDA dump.",
+        "influencer_note": "Holiday e-commerce momentum supporting Q4 retail outlook."
       },
       "bull_case": [
-        "Trading near ~22x earnings with 51%+ gross margins powered by AWS cloud and high-margin advertising.",
-        "Holding well above 200D SMA\u2014your strongest relative performer inside the Roth IRA.",
-        "Data-center construction bottlenecks raise barriers to entry against smaller cloud rivals."
+        "AWS + advertising growth keep shares well above 200D SMA.",
+        "Up +10% YTD while peers sit negative."
       ],
       "bear_case": [
-        "Reiterated massive $220B 2026 CapEx budget drove -$42B negative free cash flow.",
-        "Tariff escalation headlines directly impact third-party retail seller margins.",
-        "Already overweight (~34%) vs. your 30% Roth target\u2014no need to buy more now."
+        "$220B CapEx keeps near-term FCF negative.",
+        "Already overweight in your Roth IRA."
       ],
       "outlook": {
         "short_term": {
           "verdict": "Hold in Roth",
           "horizon": "1\u20133 Months",
-          "summary": "Healthy uptrend relative to peers. Sit tight and let your existing Roth shares ride without chasing."
+          "summary": "Relative strength leader\u2014hold without chasing."
         },
         "long_term": {
           "verdict": "High-Conviction Core",
           "horizon": "1\u20135 Years",
-          "summary": "AWS, robotics fulfillment efficiency, and high-margin Prime ads support strong FCF inflection once CapEx peaks."
+          "summary": "Core 30% Roth pillar."
         }
       },
       "articles": [
         {
-          "title": "Amazon reiterates $220B CapEx plan as AWS scale moat deepens",
-          "source": "Motley Fool",
+          "title": "Amazon climbs toward $259 on resilient holiday retail demand",
+          "source": "TipRanks",
           "tone": "bullish",
-          "url": "https://www.fool.com/investing/2026/11/04/alphabet-amazon-and-microsoft-all-surged-today-you-can-thank-the-big-blue-wave/"
+          "url": "https://www.tipranks.com/compare-stocks/amzn-vs-googl-vs-msft"
         }
       ]
     },
@@ -444,122 +370,59 @@
       "name": "Broadcom",
       "sector": "Semiconductors",
       "category": "Roth Core",
-      "price": 329.4,
-      "change_pct": -3.67,
-      "high_52w": 424.0,
-      "drawdown_pct": -22.3,
-      "rsi_14": 43.2,
-      "vs_sma200_pct": 0.4,
-      "pe": 33.1,
-      "fwd_pe": 26.8,
+      "price": 312.2,
+      "change_pct": -2.4,
+      "high_52w": 481.57,
+      "drawdown_pct": -35.2,
+      "rsi_14": 39.8,
+      "vs_sma200_pct": -3.1,
+      "pe": 39.8,
+      "fwd_pe": 27.5,
       "analyst_target": 405.0,
       "analyst_rating": "Buy",
-      "score": 66,
+      "score": 68,
       "risk_status": "caution",
-      "risk_note": "Earnings within ~8 days + NVDA sympathy selloff + 25% Roth concentration.",
+      "risk_note": "Earnings imminent + NVDA sympathy drag + 25% Roth weight.",
       "roth_overlap": true,
-      "earnings_days": 8,
+      "earnings_days": 5,
       "t2_discount_pct": 4.0,
-      "thesis": "Custom AI ASIC leader testing 200D support; earnings next week\u2014keep exposure strictly inside Roth.",
+      "is_big_dump": false,
+      "thesis": "-35.2% off high \u00b7 RSI 40 \u00b7 earnings imminent \u00b7 Roth core.",
       "sentiment": {
-        "score": 58,
+        "score": 56,
         "label": "Mixed",
         "reddit_rank": 7,
-        "reddit_mentions": 134,
-        "reddit_trend": "+35% 24h",
-        "social_note": "Reddit split between pre-earnings custom-chip bulls and NVDA semi-contagion bears.",
-        "influencer_note": "AfterHour traders watching earnings guidance for hyperscaler custom XPU/TPU confirmation."
+        "reddit_mentions": 128,
+        "reddit_trend": "+21% 24h",
+        "social_note": "Split ahead of earnings; custom ASIC bulls vs. semi macro bears.",
+        "influencer_note": "Focus on hyperscaler custom XPU guidance."
       },
       "bull_case": [
-        "Dominant custom AI silicon (ASIC) and networking partner for Alphabet, Meta, and ByteDance.",
-        "VMware software cash flows stabilize margins during semiconductor cycles.",
-        "Could win incremental custom-chip share if hyperscalers diversify away from Nvidia."
+        "Leading custom AI silicon partner for Alphabet & Meta.",
+        "High-margin VMware software buffers chip cyclicality."
       ],
       "bear_case": [
-        "Earnings in ~8 days creates binary gap risk right next to the Dec 9 Fed meeting.",
-        "Recent 2027 TPU order-cut chatter and Friday's semi flush weigh on near-term momentum.",
-        "Already 25% of your Roth IRA\u2014do not double up in taxable."
+        "Binary earnings within days + FOMC week.",
+        "Already 25% of your Roth IRA."
       ],
       "outlook": {
         "short_term": {
           "verdict": "Hold Through Earnings",
           "horizon": "1\u20133 Months",
-          "summary": "Expect sharp volatility across earnings and FOMC next week. Do not add new cash ahead of binary prints."
+          "summary": "Keep exposure inside Roth; skip adding ahead of earnings."
         },
         "long_term": {
           "verdict": "Core AI Winner",
           "horizon": "1\u20135 Years",
-          "summary": "Custom AI chips + high-margin infrastructure software make AVGO a strong long-term 25% Roth pillar."
+          "summary": "Durable custom AI silicon leader."
         }
       },
       "articles": [
         {
-          "title": "Chipmakers retreat ahead of Broadcom earnings and FOMC week",
-          "source": "Nasdaq",
-          "tone": "bearish",
-          "url": "https://www.nasdaq.com/articles/stock-market-midday-dec-4-nasdaq-plunges-nearly-2-nvidia-and-amd-lead-ai-sell"
-        }
-      ]
-    },
-    {
-      "symbol": "VST",
-      "name": "Vistra Corp",
-      "sector": "AI Power",
-      "category": "High-Beta Swing",
-      "price": 164.8,
-      "change_pct": -2.14,
-      "high_52w": 219.8,
-      "drawdown_pct": -25.0,
-      "rsi_14": 35.4,
-      "vs_sma200_pct": -3.8,
-      "pe": 24.0,
-      "fwd_pe": 19.5,
-      "analyst_target": 212.0,
-      "analyst_rating": "Buy",
-      "score": 65,
-      "risk_status": "clean",
-      "risk_note": "High-beta AI power trade. Verify whether Dec 4 sale was at a loss before re-entering within 30 days.",
-      "roth_overlap": false,
-      "earnings_days": 84,
-      "t2_discount_pct": 4.5,
-      "thesis": "Nuclear/gas AI data-center power play down 25%; wait for FOMC & check wash-sale status.",
-      "sentiment": {
-        "score": 60,
-        "label": "Constructive",
-        "reddit_rank": 19,
-        "reddit_mentions": 46,
-        "reddit_trend": "+6% 24h",
-        "social_note": "r/stocks treats VST/CEG as leveraged AI power proxies; dipping alongside Nvidia/AI sentiment.",
-        "influencer_note": "Energy analysts stay constructive on baseload nuclear power contracts despite Texas moratorium noise."
-      },
-      "bull_case": [
-        "Scarce nuclear + natural gas generation fleet directly serves surging AI data-center power demand.",
-        "25% pullback brings forward P/E back under ~20x.",
-        "Strong hedging locks in multi-year wholesale power cash flows."
-      ],
-      "bear_case": [
-        "Trades as a high-beta AI proxy\u2014drops sharply whenever AI CapEx sentiment sours.",
-        "State-level data-center power/water moratorium discussions create regulatory headline risk.",
-        "Potential 30-day wash-sale lock if your Dec 4 sale realized a loss."
-      ],
-      "outlook": {
-        "short_term": {
-          "verdict": "Stay Out / Wait",
-          "horizon": "1\u20133 Months",
-          "summary": "You just freed $1,000 from VST\u2014keep it working toward your $7,500 SGOV reserve or cleaner MSFT tranches rather than churning back in."
-        },
-        "long_term": {
-          "verdict": "Secular AI Power",
-          "horizon": "1\u20135 Years",
-          "summary": "Structural U.S. electricity demand growth supports multi-year earnings power, though with utility-unusual volatility."
-        }
-      },
-      "articles": [
-        {
-          "title": "Data-center power stocks dip alongside AI chip selloff",
-          "source": "Google News",
+          "title": "Broadcom trades near $312 ahead of earnings print",
+          "source": "Robinhood",
           "tone": "neutral",
-          "url": "https://news.google.com/search?q=VST+Vistra+stock"
+          "url": "https://robinhood.com/us/en/stocks/AVGO/"
         }
       ]
     },
@@ -568,60 +431,59 @@
       "name": "Robinhood Markets",
       "sector": "Fintech",
       "category": "Roth Satellite",
-      "price": 73.4,
-      "change_pct": -2.18,
+      "price": 73.1,
+      "change_pct": -0.95,
       "high_52w": 118.5,
-      "drawdown_pct": -38.1,
-      "rsi_14": 40.1,
-      "vs_sma200_pct": -9.5,
-      "pe": 28.2,
-      "fwd_pe": 24.0,
+      "drawdown_pct": -38.3,
+      "rsi_14": 40.5,
+      "vs_sma200_pct": -9.2,
+      "pe": 28.0,
+      "fwd_pe": 23.8,
       "analyst_target": 98.0,
       "analyst_rating": "Buy",
       "score": 51,
       "risk_status": "caution",
-      "risk_note": "WASH-SALE LOCK until Mon Jan 4, 2027 (Dec 2 taxable loss sale under IRS Rev. Rul. 2008-5).",
+      "risk_note": "WASH-SALE LOCK until Mon Jan 4, 2027 (Dec 2 loss sale under IRS Rev. Rul. 2008-5).",
       "roth_overlap": true,
-      "earnings_days": 70,
+      "earnings_days": 67,
       "t2_discount_pct": 5.0,
-      "thesis": "LOCKED until Jan 4, 2027. Keep existing Roth shares and do not buy in either account until lockout clears.",
+      "is_big_dump": false,
+      "thesis": "LOCKED until Jan 4, 2027 \u00b7 keep existing Roth shares.",
       "sentiment": {
-        "score": 54,
+        "score": 55,
         "label": "Mixed",
         "reddit_rank": 5,
-        "reddit_mentions": 176,
-        "reddit_trend": "+22% 24h",
-        "social_note": "High WSB/retail chatter; crypto outflows ($5.8B out of BTC ETFs in Nov) pressured trading volumes.",
-        "influencer_note": "Fintech bulls love Gold subscription growth & tokenization panel; bears highlight crypto/retail volume cyclicality."
+        "reddit_mentions": 168,
+        "reddit_trend": "+14% 24h",
+        "social_note": "High retail volume; watching crypto stability.",
+        "influencer_note": "Gold subscribers and interest income underpin earnings."
       },
       "bull_case": [
-        "Rapidly expanding Gold subscriber base, IRA match inflows, and active trader platform adoption.",
-        "Higher-for-longer Fed rates boost net interest income on idle cash and margin balances.",
-        "Rebounded sharply off $61 lows\u2014operating leverage is massive during bull cycles."
+        "Strong Gold subscriber growth and high-rate interest income.",
+        "High operating leverage in risk-on cycles."
       ],
       "bear_case": [
-        "HARD RULE: Buying before Jan 4, 2027 in EITHER account destroys your Dec 2 tax-loss harvest.",
-        "Heavy crypto & options retail volume sensitivity (Bitcoin near $60.4k after Nov ETF outflows).",
-        "High beta (-38% off highs) swings violently during risk-off weeks."
+        "HARD RULE: Do not buy in either account until Mon Jan 4, 2027.",
+        "High beta during Nasdaq/crypto drawdowns."
       ],
       "outlook": {
         "short_term": {
           "verdict": "BLOCKED (Jan 4)",
           "horizon": "1\u20133 Months",
-          "summary": "Zero buys in taxable or Roth until Monday, Jan 4, 2027. Let your existing 15% Roth position ride tax-free."
+          "summary": "Zero buys until Jan 4 to protect your Dec 2 tax-loss harvest."
         },
         "long_term": {
           "verdict": "High-Beta Satellite",
           "horizon": "1\u20135 Years",
-          "summary": "Strong generational brokerage share gainer\u2014fits cleanly as a capped 15% high-upside satellite inside your Roth IRA."
+          "summary": "Capped 15% high-upside Roth satellite."
         }
       },
       "articles": [
         {
-          "title": "Crypto-linked brokers track Bitcoin near $60,400 after November ETF outflows",
-          "source": "Saxo Market Quick Take",
-          "tone": "bearish",
-          "url": "https://www.home.saxo/en-gb/content/articles/macro/market-quick-take---alphabet-lifts-the-nasdaq-as-kospi-extends-its-rally---1-december-2026-01122026"
+          "title": "Fintech stocks tread water ahead of FOMC decision",
+          "source": "Google News",
+          "tone": "neutral",
+          "url": "https://news.google.com/search?q=HOOD+stock"
         }
       ]
     },
@@ -630,72 +492,59 @@
       "name": "NVIDIA",
       "sector": "Semiconductors",
       "category": "High-Beta Swing",
-      "price": 139.4,
-      "change_pct": -8.48,
+      "price": 130.62,
+      "change_pct": -5.9,
       "high_52w": 243.37,
-      "drawdown_pct": -42.7,
-      "rsi_14": 25.4,
-      "vs_sma200_pct": -18.9,
-      "pe": 15.0,
-      "fwd_pe": 10.2,
+      "drawdown_pct": -46.3,
+      "rsi_14": 23.8,
+      "vs_sma200_pct": -22.5,
+      "pe": 16.4,
+      "fwd_pe": 10.0,
       "analyst_target": 215.0,
       "analyst_rating": "Buy (Under Review)",
-      "score": 34,
+      "score": 32,
       "risk_status": "flagged",
-      "risk_note": "CRITICAL FLAG (Dec 4): Missed SEC 10-Q filing deadline due to internal financial reporting control weaknesses + CEO probe.",
+      "risk_note": "CRITICAL FLAG: Missed SEC 10-Q filing deadline + internal financial reporting control weaknesses + CEO probe.",
       "roth_overlap": false,
-      "earnings_days": 82,
+      "earnings_days": 79,
       "t2_discount_pct": 6.0,
-      "thesis": "Ultra-cheap on headline earnings (~15x P/E), but uninvestable for de-risk cash until the delayed 10-Q is filed cleanly.",
+      "is_big_dump": true,
+      "thesis": "-5.9% today \u00b7 -46% off high \u00b7 active SEC 10-Q delay flag.",
       "sentiment": {
-        "score": 28,
+        "score": 22,
         "label": "Bearish / Panic",
         "reddit_rank": 1,
-        "reddit_mentions": 642,
-        "reddit_trend": "+215% 24h",
-        "social_note": "#1 trending across WSB & r/stocks. Divided between 'generational <10x forward P/E buy' and 'never buy a missed 10-Q'.",
-        "influencer_note": "Callsbyjmo/AfterHour leveraged semi traders facing heavy drawdowns; institutional voices urge waiting for the actual filed 10-Q PDF."
+        "reddit_mentions": 780,
+        "reddit_trend": "+160% 24h",
+        "social_note": "#1 trending on Reddit. Intense fear over delayed 10-Q and internal controls.",
+        "influencer_note": "Institutional desks waiting for the actual filed 10-Q before stepping back in."
       },
       "bull_case": [
-        "Trading near ~10x forward earnings with CFO reaffirming 75% next-year revenue growth and intact customer demand.",
-        "Data-center GPU backlog remains massive; if the delayed 10-Q results in zero restatement, relief rally could be violent.",
-        "Extreme panic (RSI ~25, -43% off peak) often marks long-term capitulation once legal clarity arrives."
+        "Extreme valuation compression (~10x forward) if 10-Q files with zero restatement.",
+        "Deeply oversold (RSI ~24, -46% off Oct high)."
       ],
       "bear_case": [
-        "BREAKING Dec 4: Missed SEC 10-Q deadline citing weaknesses in internal controls over financial reporting while investigating CEO Jensen Huang's affairs.",
-        "General Counsel Tim Teter's House testimony reportedly diverged from Huang's; DOJ/SEC/export-control risk cannot be modeled.",
-        "Doubles your semiconductor concentration on top of your 25% Roth AVGO position."
+        "Missed SEC 10-Q deadline with disclosed internal financial control weaknesses.",
+        "Doubles semiconductor exposure alongside your 25% Roth AVGO."
       ],
       "outlook": {
         "short_term": {
           "verdict": "Avoid / Wait 10-Q",
           "horizon": "1\u20133 Months",
-          "summary": "Classic falling knife with binary accounting/SEC filing risk. Wait for the filed 10-Q (and confirmation of no restatement) before touching."
+          "summary": "Wait for the actual filed 10-Q confirming no restatement before touching."
         },
         "long_term": {
           "verdict": "Monitor Governance",
           "horizon": "1\u20135 Years",
-          "summary": "Core AI hardware dominance is unmatched, so if controls are remediated cleanly without restatements, it becomes a compelling long-term reentry\u2014just not blind."
+          "summary": "Re-evaluate once accounting controls are cleanly resolved."
         }
       },
       "articles": [
         {
-          "title": "Nvidia misses an SEC deadline for filing a quarterly report as it investigates affairs of CEO Jensen Huang",
-          "source": "Associated Press",
-          "tone": "bearish",
-          "url": "https://www.10tv.com/article/syndication/associatedpress/nvidia-misses-an-sec-deadline-for-filing-a-quarterly-report-as-it-investigates-affairs-of-ceo-jensen-huang/616-f909a5da-4253-428d-94b8-8249bb45ab53"
-        },
-        {
-          "title": "Nvidia 10-Q Delay Dec 4: SEC Filing During Hearings Explained",
-          "source": "explainx.ai",
-          "tone": "bearish",
-          "url": "https://explainx.ai/blog/nvidia-10q-filing-delay-jensen-huang-testimony-december-2026"
-        },
-        {
-          "title": "Is Nvidia Stock a Buy Right Now? Headlines vs. Data Center Reality",
+          "title": "Nasdaq Slides as Nvidia's Troubles Deepen on Delayed SEC 10-Q Filing",
           "source": "Motley Fool / Nasdaq",
-          "tone": "bullish",
-          "url": "https://www.nasdaq.com/articles/nvidia-stock-buy-right-now-0"
+          "tone": "bearish",
+          "url": "https://www.nasdaq.com/articles/stock-market-today-dec-7-nasdaq-slides-nvidias-troubles-deepen-and-tesla-plunges-10-spacex"
         }
       ]
     },
@@ -704,8 +553,8 @@
       "name": "iShares 0-3M Treasury ETF",
       "sector": "Cash Reserve",
       "category": "Reserve",
-      "price": 100.44,
-      "change_pct": 0.02,
+      "price": 100.45,
+      "change_pct": 0.01,
       "high_52w": 100.72,
       "drawdown_pct": -0.3,
       "rsi_14": 50.0,
@@ -716,47 +565,47 @@
       "analyst_rating": "Treasury Cash",
       "score": 95,
       "risk_status": "clean",
-      "risk_note": "~3.94% yield (ticks higher if Fed hikes Dec 9). Exempt from NY state & NYC local income taxes.",
+      "risk_note": "~3.94% yield (rises with Dec 9 Fed hike). NY State & NYC local tax exempt.",
       "roth_overlap": false,
       "earnings_days": null,
       "t2_discount_pct": 0.0,
-      "thesis": "Default fortress for the first $7,500 earmarked for your Jan 4, 2027 Roth IRA contribution.",
+      "is_big_dump": false,
+      "thesis": "Default home for the first $7,500 earmarked for your Jan 4, 2027 Roth IRA.",
       "sentiment": {
         "score": 88,
         "label": "Safe Haven",
         "reddit_rank": null,
-        "reddit_mentions": 32,
-        "reddit_trend": "+15% 24h",
-        "social_note": "Go-to dry powder vehicle on r/Bogleheads & r/personalfinance ahead of rate hikes.",
-        "influencer_note": "Yield rises directly with a Dec 9 +25 bps Fed hike while avoiding equity drawdowns."
+        "reddit_mentions": 30,
+        "reddit_trend": "+10% 24h",
+        "social_note": "Go-to dry powder ahead of FOMC.",
+        "influencer_note": "Directly captures +25 bps Fed hike yield."
       },
       "bull_case": [
-        "Backed by 0\u20133 month U.S. Treasury bills with virtually zero price volatility.",
-        "Interest is exempt from New York State and NYC income taxes (higher after-tax yield than HYSA).",
-        "Directly benefits from the 100%-priced Dec 9 Fed rate hike."
+        "Zero equity drawdown during -10% single-stock dumps.",
+        "NY/NYC tax-exempt Treasury yield."
       ],
       "bear_case": [
-        "Zero equity upside if stocks rip higher.",
-        "Sell on Dec 30 so cash settles T+1 (Dec 31) for your Jan 4 Roth deposit."
+        "Zero equity upside.",
+        "Sell Dec 30 for T+1 settlement ahead of Jan 4 Roth deposit."
       ],
       "outlook": {
         "short_term": {
           "verdict": "Fill to $7,500 First",
           "horizon": "Next 30 Days",
-          "summary": "Priority #1 until your full $7,500 2027 Roth contribution is locked in."
+          "summary": "Priority #1 until your full $7,500 Roth reserve is covered."
         },
         "long_term": {
           "verdict": "Cash Buffer Only",
           "horizon": "1\u20135 Years",
-          "summary": "Great emergency/dry-powder sleeve; deploy excess above your cash buffer into compounding equities."
+          "summary": "Keep dry powder here; invest excess."
         }
       },
       "articles": [
         {
-          "title": "Short-dated Treasury yields stay elevated with Dec 9 Fed hike priced at 100%",
-          "source": "Barchart",
+          "title": "Short-dated Treasury yields hold steady ahead of Dec 8\u20139 FOMC",
+          "source": "Nasdaq",
           "tone": "bullish",
-          "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"
+          "url": "https://www.nasdaq.com/articles/stock-market-today-dec-7-nasdaq-slides-nvidias-troubles-deepen-and-tesla-plunges-10-spacex"
         }
       ]
     }
