@@ -6,8 +6,8 @@ A $0/month mobile Progressive Web App (PWA) hosted on GitHub Pages that automati
 
 1. **Create a GitHub repo** (e.g., `alphagate`) and upload all files from this folder (including `.github/workflows/daily-scan.yml`).
 2. **Enable GitHub Pages via Actions:** Go to **Settings → Pages → Source** and select **GitHub Actions** (important: do *not* choose "Deploy from a branch" so scheduled scans auto-publish every day).
-3. **Run your first live scan:** Open the **Actions** tab → **AlphaGate Daily Scan & Deploy** → click **Run workflow**. In ~60 seconds your live URL appears (`https://<your-username>.github.io/alphagate/`).
-4. **1-Tap Phone Install:** Open that URL in Safari (iPhone) or Chrome (Android) → tap **Share → Add to Home Screen**.
+3. **Run your first live scan:** Open the **Actions** tab → **AlphaGate Daily Scan & Deploy** → click **Run workflow**. In ~60 seconds your live URL appears (`https://tinmuffin.github.io/alphagate/`).
+5. **1-Tap Phone Install:** Open that URL in Safari (iPhone) or Chrome (Android) → tap **Share → Add to Home Screen**.
 
 ## Optional Extras
 - **Live intraday quotes:** Open Settings (gear icon) inside the app and paste a free API key from [finnhub.io](https://finnhub.io).
